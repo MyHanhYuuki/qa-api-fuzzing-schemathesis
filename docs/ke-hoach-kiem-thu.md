@@ -3,7 +3,7 @@
 Kế hoạch kiểm thử của đồ án fuzz API danh mục và giỏ hàng Toolshop.
 
 - **Phiên bản**: 1.1 · 2026-12-25
-- **Người duyệt**: chủ đồ án (cổng ủy quyền cho orchestrator) · **Trạng thái**: chờ chủ đồ án duyệt (hạn 2027-01-08); duyệt kế hoạch không nằm trong phạm vi cổng ủy quyền
+- **Người duyệt**: chủ đồ án (cổng ủy quyền cho orchestrator) · **Trạng thái**: đã duyệt 2026-12-25 (bản 1.1)
 - **Phạm vi**: Toolshop release 2.5, API danh mục (products, brands, categories) và giỏ hàng (carts)
 - **Khung**: ISO/IEC/IEEE 29119-3 (mẫu Test Plan), rút gọn
 - **Liên quan**: `README.md`
@@ -110,7 +110,7 @@ Kế hoạch kiểm thử của đồ án fuzz API danh mục và giỏ hàng To
 | 2026-12-25, bước 0 → 2 | Dựng bộ, phân tích, thiết kế | `intake.md`, `spec-review.md`, `fuzz-plan.md`, `test-cases.csv`, `fuzz/scope.json` |
 | 2026-12-25, bước 3 → 4 | Test, lần nháp, lần chính thức | `tests/`, `run-results/`, `schemathesis-report/`, `triage.md` |
 | 2026-12-25, bước 6 → 9 | Bug, RTM, review cuối, báo cáo | `defects.md`, `rtm.md`, `diff-versions.md`, `docs/bao-cao-hoan-tat.md` |
-| trước 2027-01-08 | Chủ đồ án xác nhận cổng ủy quyền, duyệt kế hoạch, câu trả lời oracle | bảng "Cổng ủy quyền" có ngày xác nhận |
+| 2026-12-25 (hạn 2027-01-08) | Chủ đồ án xác nhận cổng ủy quyền, duyệt kế hoạch, câu trả lời oracle: xong 2026-12-25 | bảng "Cổng ủy quyền" có ngày xác nhận |
 
 ## 9. Vai trò và trách nhiệm (RACI rút gọn)
 
@@ -143,14 +143,14 @@ Kế hoạch kiểm thử của đồ án fuzz API danh mục và giỏ hàng To
 
 | Rủi ro | Cách xử lý |
 |---|---|
-| Quyết định thay người qua cổng ủy quyền chưa được chủ đồ án xác nhận | Mỗi quyết định ghi lý do; review khởi động của project-manager; hạn xác nhận 2027-01-08 |
+| Quyết định thay người qua cổng ủy quyền chưa được chủ đồ án xác nhận | Mỗi quyết định ghi lý do; review khởi động của project-manager; hạn xác nhận 2027-01-08. Đã đóng: chủ đồ án xác nhận bốn cổng 2026-12-25 |
 | Token lọt vào báo cáo công bố (trang lỗi debug in lại header) | `redact.py` trong `run_tests.py`, CF-9, Gitleaks trước mỗi commit và ở CI |
 | Docker Desktop trên Windows lỗi bind mount thư mục sâu | Đồ án ở đường dẫn nông; code chỉ mount gốc đồ án và `test-results/` |
 | CI chưa từng chạy trên runner cho topic này | Lần push đầu do chủ đồ án theo dõi; ghi kết quả vào báo cáo |
 | Thuộc tính đỏ vì oracle sai | Chạy thuộc tính danh mục cả trên sprint5 làm đối chiếu; tái hiện bằng `curl` |
-| Chủ đồ án đảo câu trả lời oracle (Q12, Q16 …) sau lần chính thức | Chấp nhận rủi ro làm lại (sửa oracle qua HITL #1 bổ sung, lần chính thức mới); ghi ở `docs/ai-log.md` (review khởi động PM-1, PM-2) |
-| Công bố nội dung có bản quyền của Toolshop qua báo cáo (trang lỗi debug trong cassette có mã nguồn, dữ liệu seed trong phản hồi) | `tools/strip_debug_pages.py` gỡ trang lỗi debug khỏi cassette công bố; dữ liệu seed trong phản hồi chờ chủ đồ án quyết trước khi công bố |
-| Rủi ro còn lại: ghi danh mục không token chưa được đo (Q17); giỏ hàng chỉ thử trên sprint5 | Ghi giới hạn ở báo cáo hoàn tất; cải tiến cho đợt bảo mật |
+| Chủ đồ án đảo câu trả lời oracle (Q12, Q16 …) sau lần chính thức | Chấp nhận rủi ro làm lại (sửa oracle qua HITL #1 bổ sung, lần chính thức mới); ghi ở `docs/ai-log.md` (review khởi động PM-1, PM-2). Đã đóng: chủ đồ án xác nhận giữ nguyên câu trả lời 2026-12-25 |
+| Công bố nội dung có bản quyền của Toolshop qua báo cáo (trang lỗi debug trong cassette có mã nguồn, dữ liệu seed trong phản hồi) | `tools/strip_debug_pages.py` gỡ trang lỗi debug khỏi cassette công bố; dữ liệu seed trong phản hồi (tên sản phẩm, hãng) được giữ trong cassette công bố theo quyết định của chủ đồ án 2026-12-25 |
+| Rủi ro còn lại: ghi danh mục không token chưa được đo (Q17); giỏ hàng chỉ thử trên sprint5 | Ghi giới hạn ở báo cáo hoàn tất; cải tiến cho đợt bảo mật. Chủ đồ án chấp nhận rủi ro còn lại 2026-12-25 |
 
 ## 12. Câu hỏi mở và giả định
 
@@ -178,10 +178,11 @@ Phiên làm việc tương đương họp khởi động, 2026-12-25; chủ trì
 | Một feature `toolshop-catalog-cart`, phạm vi "tách hai bản" | chủ đồ án (lời giao việc) | 2026-12-25 |
 | Bốn cổng HITL ủy quyền cho orchestrator, hạn xác nhận 2027-01-08 | chủ đồ án (lời giao việc) | 2026-12-25 |
 | Gỡ feature mẫu `example` sau smoke của bước 0 | orchestrator | 2026-12-25 |
+| Xác nhận bốn cổng ủy quyền, duyệt kế hoạch bản 1.1, giữ dữ liệu mẫu trong cassette công bố, chấp nhận rủi ro còn lại | chủ đồ án | 2026-12-25 |
 
 | Việc cần làm | Người làm | Hạn |
 |---|---|---|
-| Xác nhận bốn dòng "Cổng ủy quyền" | chủ đồ án | 2027-01-08 |
+| Xác nhận bốn dòng "Cổng ủy quyền" (xong 2026-12-25) | chủ đồ án | 2027-01-08 |
 | Tạo repo công khai, đặt secret `TS_EMAIL`, `TS_PASSWORD`, push, theo dõi CI | chủ đồ án | sau khi duyệt commit |
 
 ## Lịch sử thay đổi
@@ -190,3 +191,4 @@ Phiên làm việc tương đương họp khởi động, 2026-12-25; chủ trì
 |---|---|---|---|
 | 2026-12-25 | 1.0 | Bản đầu | Mở đồ án |
 | 2026-12-25 | 1.1 | Mục 5.1: ví dụ priority theo đúng tiêu chí P1 của C-16 (tiền, bảo mật, mất dữ liệu, chặn luồng); lọc, tìm kiếm sai có cách khác là P2 | Review bước 6 + 7 D-01: ví dụ P1 cũ trái bảng P1 của C-16 |
+| 2026-12-25 | 1.1 | Trạng thái: đã duyệt; mục 8, 11 và phụ lục ghi xác nhận của chủ đồ án | Chủ đồ án duyệt bản 1.1 và xác nhận bốn cổng ủy quyền |

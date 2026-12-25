@@ -72,5 +72,5 @@ python scripts/stack.py down
 
 ## Giấy phép và nguồn
 
-- Toolshop ([testsmith-io/practice-software-testing](https://github.com/testsmith-io/practice-software-testing)) giữ mọi quyền: repo này không chứa mã, đặc tả hay ảnh của Toolshop; đặc tả tải lúc chạy theo commit ghim, ảnh Docker chạy cục bộ; trang lỗi debug (có mã nguồn) đã gỡ khỏi cassette công bố. Cassette còn dữ liệu mẫu do API trả về (tên sản phẩm, hãng).
+- Toolshop ([testsmith-io/practice-software-testing](https://github.com/testsmith-io/practice-software-testing)) giữ mọi quyền: repo này không chứa mã, đặc tả hay ảnh của Toolshop; đặc tả tải lúc chạy theo commit ghim, ảnh Docker chạy cục bộ; trang lỗi debug (có mã nguồn) đã gỡ khỏi cassette công bố. Cassette còn dữ liệu mẫu do API trả về (tên sản phẩm, hãng); chủ đồ án quyết giữ dữ liệu này (2026-12-25).
 - Schemathesis, Gitleaks chạy bằng ảnh ghim digest; gói Python ghim có hash ở `requirements.lock`.

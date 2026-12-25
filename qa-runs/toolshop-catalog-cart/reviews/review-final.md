@@ -152,3 +152,19 @@ Sau khi sửa ba điểm Lớn, theo luật lượt 2 cần lượt kiểm lại
 - A-01: `grep -c "Controller.php|function |DOCTYPE"` trên hai `vcr-failures.yaml`: schemathesis-report/toolshop-catalog-cart/sprint5/vcr-failures.yaml:0 schemathesis-report/toolshop-catalog-cart/with-bugs/vcr-failures.yaml:0 (0 ở cả hai); `compare_draft.py` vẫn khớp lần chính thức (31 test, 79 chữ ký), `build_rtm.py` không đổi `rtm.md`.
 - C-01: 15 dòng của bảng "Quyết định HITL #3" có người quyết, ngày (đủ 15 dòng).
 - B-01: báo cáo có mục "Tiêu chí kết thúc", "Rủi ro và bug còn mở"; `check_docs.py` 0 lỗi 0 cảnh báo.
+
+## Theo dõi sau xác nhận của chủ đồ án (2026-12-25)
+
+Orchestrator ghi sau khi chủ đồ án xác nhận; phát hiện và kết luận gốc ở trên giữ nguyên.
+
+| Mục | Trạng thái lúc soát | Sau xác nhận | Bằng chứng |
+|---|---|---|---|
+| CK-FINAL-01 | Không đạt | Đạt: bốn cổng có ngày xác nhận 2026-12-25; mã nguồn Toolshop đã gỡ khỏi cassette (A-01) | `q-and-a.md` bảng "Cổng ủy quyền"; báo cáo mục 6 "Tiêu chí kết thúc" |
+| CK-FINAL-03 | Không đạt | Đạt: trang lỗi debug đã gỡ (A-01); dữ liệu mẫu còn lại được chủ đồ án quyết giữ (N-01) | `tools/strip_debug_pages.py`; báo cáo mục 6 "Cassette công bố" |
+| CK-FINAL-06 | Không đạt | Đạt: cột "Ngày xác nhận của chủ đồ án" điền 2026-12-25 cả bốn dòng | `q-and-a.md` bảng "Cổng ủy quyền" |
+| Định nghĩa xong: cổng ủy quyền có ngày xác nhận | Không đạt | Đạt | như CK-FINAL-06 |
+| N-01 | Chuyển chủ đồ án | Đóng: chủ đồ án quyết giữ dữ liệu mẫu (tên sản phẩm, hãng) trong cassette công bố; mã nguồn Toolshop đã gỡ bằng `tools/strip_debug_pages.py` | README "Giấy phép và nguồn"; kế hoạch mục 11 |
+| Việc 5 (chủ đồ án) | Mở | Đóng: bốn cổng xác nhận, N-01 đã quyết | như trên |
+
+- Chủ đồ án cũng duyệt kế hoạch test bản 1.1 và 11 bug cùng severity, priority; chấp nhận rủi ro tồn dư (Q17 chưa đo đủ, giỏ hàng chỉ trên sprint5).
+- Không có quyết định nào bị đảo: không sửa code, test, hồ sơ lần chính thức; `rtm.md` sinh lại không đổi.

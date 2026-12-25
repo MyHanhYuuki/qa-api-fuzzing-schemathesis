@@ -88,13 +88,14 @@ Kết cục lần chính thức: `failed` (hợp lệ) vì ba thuộc tính đ�
 
 ## 6. Sai lệch và rủi ro (Deviations and risks)
 
-- **Cổng ủy quyền**: HITL #0 → #3 ủy quyền cho orchestrator (bảng "Cổng ủy quyền" của `q-and-a.md`); review khởi động `reviews/pm/20261225-kickoff.md`; chưa có ngày xác nhận của chủ đồ án (hạn 2027-01-08). Q12, Q16 (và Q3, Q4, Q10) cần xác nhận ưu tiên; đảo câu trả lời thì cần HITL #1 bổ sung và lần chính thức mới (rủi ro chấp nhận, `docs/ai-log.md` #5).
+- **Cổng ủy quyền**: HITL #0 → #3 ủy quyền cho orchestrator (bảng "Cổng ủy quyền" của `q-and-a.md`); review khởi động `reviews/pm/20261225-kickoff.md`. Chủ đồ án xác nhận cả bốn cổng 2026-12-25, đúng như các quyết định đã ghi: câu trả lời Q3, Q4, Q10, Q12, Q16 giữ nguyên, kế hoạch test bản 1.1, 11 bug cùng severity và priority. Rủi ro đảo oracle sau lần chính thức (`docs/ai-log.md` #5) đã đóng: không cần HITL #1 bổ sung hay lần chính thức mới.
 - **Giới hạn đã biết**: giỏ hàng chỉ thử trên sprint5; operation id ULID của sprint5 chỉ nhận 404 với dữ liệu sinh tự động; `POST /products` của with-bugs không có ca được nhận; tìm nhiều từ chưa có quy tắc; lọc theo loại cha ngoài phạm vi (Q11); ghi danh mục không token chưa đo (Q17).
+- **Rủi ro tồn dư được chấp nhận**: chủ đồ án chấp nhận 2026-12-25 hai rủi ro còn lại: thao tác ghi danh mục không token chưa đo đủ (Q17) và giỏ hàng chỉ thử trên sprint5; cả hai chuyển đợt bảo mật hay đợt sau.
 - **`spec-drift` còn mở**: đặc tả with-bugs thiếu `page` (Q14), khai thừa `q` bắt buộc, thiếu trường bắt buộc của `POST`, kiểu `to` sai, `oneOf` mơ hồ ở 409 (Q6 → Q8); chờ chủ hệ thống sửa đặc tả.
 - **Lần chính thức rút lại**: `run-20261225T035506Z` (commit `a116956`) có cùng kết quả nhưng hồ sơ mang đường dẫn tuyệt đối của máy chạy (khối "Explanation:" của Hypothesis ở ví dụ thu nhỏ NC-3); sửa testware (commit `be2c3d0`) rồi chạy lần chính thức mới, hồ sơ cũ không công bố, không vào RTM (`triage.md` mục 1, 5).
-- **Thay đổi so với kế hoạch**: thuộc tính danh mục chạy thêm trên sprint5 làm đối chiếu (quyết định ở HITL #2, `intake.md` mục 5); ví dụ priority ở kế hoạch mục 5.1 sửa sau HITL #3 (v1.1) vì ví dụ P1 cũ trái tiêu chí P1 của C-16: theo v1.0, BUG-09 → BUG-11 là P1; chủ đồ án quyết giữ v1.1 hay trả về P1.
+- **Thay đổi so với kế hoạch**: thuộc tính danh mục chạy thêm trên sprint5 làm đối chiếu (quyết định ở HITL #2, `intake.md` mục 5); ví dụ priority ở kế hoạch mục 5.1 sửa sau HITL #3 (v1.1) vì ví dụ P1 cũ trái tiêu chí P1 của C-16: theo v1.0, BUG-09 → BUG-11 là P1; chủ đồ án duyệt bản 1.1 ngày 2026-12-25, ba bug giữ P2.
 - **Luật lượt 2**: bốn bước có phát hiện Lớn (test-design, test-impl, executor, defects) chỉ có bảng "Xử lý sau review", không có mục "Kiểm lại lượt 2" riêng; review cuối kiểm lại các điểm Lớn thay cho lượt 2.
-- **Cassette công bố**: trang lỗi debug HTML (1 ở with-bugs, 4 ở sprint5) có mã nguồn của Toolshop, đã gỡ bằng `tools/strip_debug_pages.py` (review cuối A-01); cassette còn dữ liệu mẫu do API trả về, chờ chủ đồ án quyết.
+- **Cassette công bố**: trang lỗi debug HTML (1 ở with-bugs, 4 ở sprint5) có mã nguồn của Toolshop, đã gỡ bằng `tools/strip_debug_pages.py` (review cuối A-01); cassette còn dữ liệu mẫu do API trả về (tên sản phẩm, hãng); chủ đồ án quyết giữ trong cassette công bố, 2026-12-25 (review cuối N-01).
 - **Sửa file "không chỉnh" của kit**: một test đơn vị đổi đường dẫn sau khi gỡ bộ mẫu (`docs/ai-log.md` #2).
 - **CI**: workflow chưa chạy trên runner cho đồ án này; lần push đầu do chủ đồ án theo dõi.
 
@@ -105,17 +106,17 @@ Kết cục lần chính thức: `failed` (hợp lệ) vì ba thuộc tính đ�
 | Nhóm 1: tài liệu, review mọi bước, máy kiểm 0 lỗi | Đạt | `check_docs.py`, `check_fuzz.py` 0 lỗi; review bước 0a → 8 có biên bản |
 | Nhóm 1: lần chính thức đúng cấu hình, mọi chữ ký triage có dòng, PR và NC chạy | Đạt | `run-20261225T043259Z` |
 | Nhóm 1: bug tái hiện ≥ 2 lần, RTM sinh bằng script | Đạt | 11/11; giới hạn RTM ở mục 5 |
-| Nhóm 1: cổng ủy quyền có ngày xác nhận của chủ đồ án | Không đạt | bốn cổng chưa xác nhận (hạn 2027-01-08) |
+| Nhóm 1: cổng ủy quyền có ngày xác nhận của chủ đồ án | Đạt | bốn cổng xác nhận 2026-12-25 (bảng "Cổng ủy quyền" của `q-and-a.md`) |
 | Nhóm 1: `spec-drift` có câu trả lời hay ghi mở | Đạt | ghi mở ở mục 6 |
 | Nhóm 2: không còn bug Critical / High mở | Không đạt | BUG-08 Critical, BUG-10, BUG-11 High, `Deferred` không có quyết định chấp nhận rủi ro |
 
-- Trạng thái: nhóm 1 chưa đạt tới khi chủ đồ án xác nhận bốn cổng; nhóm 2 không đạt (hệ thống mẫu không phát hành).
+- Trạng thái: nhóm 1 đạt (bốn cổng xác nhận 2026-12-25); nhóm 2 không đạt (hệ thống mẫu không phát hành).
 
 ### Rủi ro và bug còn mở (Unresolved risks and open defects)
 
 - 11 bug `Deferred`, gồm BUG-08 Critical (xoá không token).
-- Câu trả lời oracle Q12, Q16, Q3, Q4, Q10 chờ xác nhận; đảo câu trả lời thì HITL #1 bổ sung và lần chính thức mới.
-- Chưa đo: ghi danh mục không token (Q17); giỏ hàng chỉ trên sprint5; CI chưa chạy trên runner.
+- Câu trả lời oracle Q3, Q4, Q10, Q12, Q16: chủ đồ án xác nhận 2026-12-25, không còn mở.
+- Chưa đo: ghi danh mục không token (Q17); giỏ hàng chỉ trên sprint5; CI chưa chạy trên runner. Q17 và giỏ hàng là rủi ro tồn dư chủ đồ án đã chấp nhận 2026-12-25.
 
 ## 7. Bài học (Lessons learned)
 
@@ -159,3 +160,4 @@ Kết cục lần chính thức: `failed` (hợp lệ) vì ba thuộc tính đ�
 | Ngày | Phiên bản | Thay đổi | Lý do |
 |---|---|---|---|
 | 2026-12-25 | 1.0 | Bản đầu | Kết thúc đợt |
+| 2026-12-25 | 1.1 | Ghi xác nhận của chủ đồ án: bốn cổng ủy quyền, kế hoạch 1.1, 11 bug, dữ liệu mẫu trong cassette, rủi ro tồn dư; tiêu chí nhóm 1 về cổng ủy quyền thành Đạt | Chủ đồ án xác nhận 2026-12-25 |

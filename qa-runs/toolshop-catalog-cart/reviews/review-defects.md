@@ -67,7 +67,7 @@ Lý do kết luận: 11 bug có lệnh tái hiện 2/2, bằng chứng không c�
 | # | Vấn đề | Bằng chứng | Mức | Đề xuất |
 |---|---|---|---|---|
 | E-01 | Cột "Bản" của bug được suy từ `diff_versions.py`, mà công cụ này ghi "không so được" khi sprint5 không có ca được nhận; hai bug ghi sai bản (A-01, A-02) | `diff-versions.md`: `/related` "không so được" | Nhỏ | Không tính vào số phát hiện. Bug report gọi lại lệnh `curl` lên bản kia trước khi ghi cột "Bản" (với operation id ULID thì dùng id thật của sprint5) |
-| E-02 | BUG-09 dựa trên oracle Q12, còn chờ chủ đồ án xác nhận (hạn 2027-01-08); rủi ro đã ghi ở `docs/ai-log.md` #5 | `q-and-a.md` "Tổng hợp"; `reviews/pm/20261225-kickoff.md` PM-20261225-2 | Nhỏ | Không tính vào số phát hiện. Ghi ở BUG-09 rằng bug phụ thuộc xác nhận Q12; đảo câu trả lời thì đóng hay sửa bug |
+| E-02 | BUG-09 dựa trên oracle Q12, đã xác nhận 2026-12-25 (lúc soát còn chờ chủ đồ án xác nhận, hạn 2027-01-08); rủi ro đã ghi ở `docs/ai-log.md` #5 | `q-and-a.md` "Tổng hợp"; `reviews/pm/20261225-kickoff.md` PM-20261225-2 | Nhỏ | Không tính vào số phát hiện. Ghi ở BUG-09 rằng bug phụ thuộc xác nhận Q12; đảo câu trả lời thì đóng hay sửa bug |
 
 ## Việc cần làm trước khi sang bước sau (xếp theo mức độ)
 

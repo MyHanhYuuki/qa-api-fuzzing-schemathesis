@@ -91,7 +91,7 @@ Id ca là của lần chính thức `run-20261225T043259Z` (tra được ở `sc
 |---|---|---|---|
 | `ST203 DELETE /brands/{brandId}` (+ `ST203 DELETE /products/{productId}`, `ST401` ×2) | Bug BUG-08: xoá không token thành công (204), tái hiện 2/2; P1 | Critical | orchestrator (ủy quyền HITL #3), 2026-12-25 |
 | PR-7a | Bug BUG-10: oracle Q9; sprint5 xanh nên oracle thoả được; lọc sai, có cách khác (danh sách mặc định) nên P2 | High | orchestrator, 2026-12-25 |
-| PR-6 | Bug BUG-09: oracle Q12 (chờ chủ đồ án xác nhận); tìm kiếm trả thừa là Medium theo kế hoạch test mục 5.1; P2 | Medium | orchestrator, 2026-12-25 |
+| PR-6 | Bug BUG-09: oracle Q12 (đã xác nhận 2026-12-25); tìm kiếm trả thừa là Medium theo kế hoạch test mục 5.1; P2 | Medium | orchestrator, 2026-12-25 |
 | PR-7b | Bug BUG-11: oracle Q10; lọc trả sai dữ liệu khách nhìn thấy là High theo kế hoạch test mục 5.1; có cách khác (lọc thêm `is_rental`) nên P2 | High | orchestrator, 2026-12-25 |
 | `ST101 GET /categories/search` | Bug BUG-02 (cả hai bản); P2 | Medium | orchestrator (ủy quyền HITL #3), 2026-12-25 |
 | `ST101 Stateful tests` | Bug BUG-05 (cả hai bản); P2 | Medium | orchestrator (ủy quyền HITL #3), 2026-12-25 |

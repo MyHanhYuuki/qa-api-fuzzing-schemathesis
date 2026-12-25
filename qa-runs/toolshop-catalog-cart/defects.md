@@ -4,6 +4,7 @@ Bug đã duyệt ở HITL #3 từ lần chạy chính thức `run-20261225T04325
 
 - **Feature**: `toolshop-catalog-cart`
 - **Số bug**: 11 (BUG-01 → BUG-11), trạng thái `Deferred` (hệ thống mẫu không có đội sửa; pipeline mục 9)
+- **Xác nhận**: chủ đồ án xác nhận 11 bug cùng severity và priority, 2026-12-25 (cổng HITL #3)
 - **Môi trường**: with-bugs `testsmith/practice-software-testing-sprint5-with-bugs-api@sha256:20f0de57…f55dd`, đặc tả SHA-256 `4f3e8d5b…3f603`, seed 42, `-n` 50, Schemathesis 4.36.5; digest, SHA-256 đủ ở hồ sơ lần chạy
 - **Tái hiện**: `python scripts/repro.py toolshop-catalog-cart <BUG-nn> --times=2` (ghi `evidence/bugs/<BUG-nn>/repro-output.txt`); bug cần dựng dữ liệu hay tìm bằng thuộc tính có thêm `repro-manual.txt`
 
@@ -71,7 +72,7 @@ Bug đã duyệt ở HITL #3 từ lần chạy chính thức `run-20261225T04325
 ### BUG-09: tìm kiếm khớp mô tả
 
 - **Bước**: `curl -sS 'http://127.0.0.1:8091/products/search?q=adju'` (ví dụ thu nhỏ của PR-6) và `q=steel`.
-- **Mong đợi**: mọi kết quả chứa từ khoá trong tên (Q12; câu trả lời chờ chủ đồ án xác nhận, đảo câu trả lời thì đóng hay sửa bug này). **Thực tế**: `adju` trả 6 sản phẩm, 5 tên không chứa từ khoá (Bolt Cutters, Slip Joint Pliers, Mini Screwdriver, Circular Saw, Cordless Drill 20V); `steel` trả 18, không tên nào chứa "steel". sprint5: `adju` chỉ trả Adjustable Wrench.
+- **Mong đợi**: mọi kết quả chứa từ khoá trong tên (Q12; câu trả lời đã xác nhận 2026-12-25). **Thực tế**: `adju` trả 6 sản phẩm, 5 tên không chứa từ khoá (Bolt Cutters, Slip Joint Pliers, Mini Screwdriver, Circular Saw, Cordless Drill 20V); `steel` trả 18, không tên nào chứa "steel". sprint5: `adju` chỉ trả Adjustable Wrench.
 
 ### BUG-10: `is_rental=false` trả sản phẩm cho thuê
 
@@ -89,3 +90,4 @@ Bug đã duyệt ở HITL #3 từ lần chạy chính thức `run-20261225T04325
 |---|---|---|
 | 2026-12-25 | Tạo 11 bug, severity và priority chốt ở HITL #3 (ủy quyền) | `triage.md` mục 4 |
 | 2026-12-25 | Id ca theo lần chính thức `run-20261225T043259Z`; tiêu đề dạng `[Chức năng] hành vi sai`; BUG-03 mở rộng (mọi id không tồn tại, cả hai bản); BUG-05 cả hai bản; BUG-06 thêm biến thể slug, Medium; BUG-11 High | `reviews/review-defects.md` A-01, A-02, B-01, C-01, C-02, D-01, N-01; `reviews/review-executor.md` D-02 |
+| 2026-12-25 | Ghi xác nhận của chủ đồ án: 11 bug cùng severity, priority; oracle Q12 của BUG-09 | Chủ đồ án xác nhận cổng HITL #1, #3 |

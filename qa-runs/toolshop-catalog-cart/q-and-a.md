@@ -3,7 +3,7 @@
 Phiếu câu hỏi duy nhất của feature: mục "Tiếp nhận" trả lời ở HITL #0, mục "Bước 1" ở HITL #1, mục "Sau HITL #1" ở HITL #3.
 
 - **Chốt HITL #1**: ủy quyền cho orchestrator, xem bảng Cổng ủy quyền
-- **Tổng hợp**: 17 câu (blocking: Q1, Q2, Q3, Q4, Q9, Q10, Q12, Q14, Q16) · Answered 17 · Open 0; Q12, Q16 cần chủ đồ án xác nhận ưu tiên (đề xuất trùng hành vi đã quan sát, review E-01)
+- **Tổng hợp**: 17 câu (blocking: Q1, Q2, Q3, Q4, Q9, Q10, Q12, Q14, Q16) · Answered 17 · Open 0; Q12, Q16 (đề xuất trùng hành vi đã quan sát, review E-01) đã được chủ đồ án xác nhận 2026-12-25, giữ nguyên câu trả lời
 
 ## Tiếp nhận (HITL #0)
 
@@ -23,9 +23,9 @@ Người trả lời: orchestrator ở vai PM theo cổng ủy quyền HITL #1, 
 | Q4 | Tổng tiền giỏ hàng tính thế nào khi API giỏ không trả trường tổng? | AC-4 | Tổng số lượng × `product.price`, làm tròn 2 chữ số, chưa trừ `discount_percentage` | Tổng = Σ số lượng × `product.price` của dòng giỏ, làm tròn 2 chữ số ở tổng, chưa trừ giảm giá; phải bằng tổng tính từ giá danh mục. Lý do: giảm giá áp ở bước hoá đơn, ngoài phạm vi | Answered | bất biến PR-5 |
 | Q9 | `is_rental=false` phải trả gì? | O-01 | Chỉ sản phẩm không cho thuê | Chỉ sản phẩm không cho thuê. Lý do: tham số lọc theo nghĩa của giá trị truyền vào | Answered | oracle PR-7a |
 | Q10 | Lọc theo hãng hay loại (không kèm `is_rental`) có được lẫn sản phẩm cho thuê, khi danh sách không lọc thì không có? | O-02; AC-8 | Không | Không. Lý do: lọc chỉ thu hẹp danh sách đang xem; cửa hàng tách trang thuê thiết bị, sản phẩm cho thuê chỉ hiện khi khách chọn `is_rental=true` | Answered | oracle PR-7b |
-| Q12 | Tìm kiếm sản phẩm khớp từ khoá thế nào? | O-03, O-04, O-13; AC-7 | Quy tắc hai chiều theo tên | Chỉ theo tên, không phân biệt hoa thường. (a) Mọi kết quả phải chứa từ khoá trong tên (chuỗi con; khớp giữa từ như "ham" → Sledgehammer được chấp nhận; khớp chỉ ở mô tả không được). (b) Mọi sản phẩm có một từ trong tên bắt đầu bằng từ khoá phải có trong kết quả. "Từ" là chuỗi liền nhau gồm chữ cái và chữ số; mọi ký tự khác (khoảng trắng, `-`, `.`, `(`) là ranh giới. (b) chỉ đòi với từ khoá có nghĩa: từ 3 ký tự trở lên và không phải từ nối tiếng Anh (with, and, for, the). Lý do: khách cần thấy vì sao sản phẩm hiện ra (từ khoá nằm trong tên); gõ phần đầu của một từ là cách tìm phổ biến nhất nên phải luôn ra; từ 1 – 2 ký tự và từ nối không mang nghĩa sản phẩm nên không đòi đủ. Điểm trùng hành vi đã quan sát ở sprint5 (bỏ từ nối, ranh giới ở `-`): ghi rõ để chủ đồ án xác nhận ưu tiên | Answered | oracle PR-6 |
+| Q12 | Tìm kiếm sản phẩm khớp từ khoá thế nào? | O-03, O-04, O-13; AC-7 | Quy tắc hai chiều theo tên | Chỉ theo tên, không phân biệt hoa thường. (a) Mọi kết quả phải chứa từ khoá trong tên (chuỗi con; khớp giữa từ như "ham" → Sledgehammer được chấp nhận; khớp chỉ ở mô tả không được). (b) Mọi sản phẩm có một từ trong tên bắt đầu bằng từ khoá phải có trong kết quả. "Từ" là chuỗi liền nhau gồm chữ cái và chữ số; mọi ký tự khác (khoảng trắng, `-`, `.`, `(`) là ranh giới. (b) chỉ đòi với từ khoá có nghĩa: từ 3 ký tự trở lên và không phải từ nối tiếng Anh (with, and, for, the). Lý do: khách cần thấy vì sao sản phẩm hiện ra (từ khoá nằm trong tên); gõ phần đầu của một từ là cách tìm phổ biến nhất nên phải luôn ra; từ 1 – 2 ký tự và từ nối không mang nghĩa sản phẩm nên không đòi đủ. Điểm trùng hành vi đã quan sát ở sprint5 (bỏ từ nối, ranh giới ở `-`): ghi rõ để chủ đồ án xác nhận ưu tiên. Chủ đồ án xác nhận 2026-12-25, giữ nguyên câu trả lời | Answered | oracle PR-6 |
 | Q14 | Tham số `page` không khai ở đặc tả with-bugs nhưng API phân trang theo nó: requirement có đòi phân trang theo `page` không, và các trang phải ghép thế nào? | `spec-review.md` mục 1; AC-6 | Có | Có. Danh sách và kết quả tìm kiếm phân trang theo `page` từ 1 tới `last_page`, `last_page` = ⌈`total` / `per_page`⌉, các trang ghép lại đúng `total` phần tử không trùng. Đặc tả with-bugs thiếu `page` là `spec-drift`. Lý do: khách duyệt danh mục theo trang; số trang phải khớp số sản phẩm thì không có trang rỗng hay sản phẩm bị mất | Answered | PR-2, PR-3, PR-6 (đọc mọi trang) |
-| Q16 | Tìm kiếm có trả sản phẩm cho thuê không? | O-12; AC-7 | Có | Có: tìm kiếm phủ cả danh mục, gồm sản phẩm cho thuê. Lý do: khách gõ "crane" là đang tìm cần cẩu cho thuê; khác với lọc (Q10), tìm kiếm không có ngữ cảnh "danh sách đang xem". Cần chủ đồ án xác nhận ưu tiên | Answered | tập kỳ vọng PR-6 |
+| Q16 | Tìm kiếm có trả sản phẩm cho thuê không? | O-12; AC-7 | Có | Có: tìm kiếm phủ cả danh mục, gồm sản phẩm cho thuê. Lý do: khách gõ "crane" là đang tìm cần cẩu cho thuê; khác với lọc (Q10), tìm kiếm không có ngữ cảnh "danh sách đang xem". Chủ đồ án xác nhận 2026-12-25, giữ nguyên câu trả lời | Answered | tập kỳ vọng PR-6 |
 
 ### Câu hỏi non-blocking
 
@@ -46,10 +46,12 @@ Người trả lời: orchestrator ở vai PM theo cổng ủy quyền HITL #1, 
 
 | Cổng | Người được ủy quyền | Phạm vi | Ngày ủy quyền | Hạn xác nhận | Ngày xác nhận của chủ đồ án |
 |---|---|---|---|---|---|
-| HITL #0 | orchestrator | Đích, ảnh và digest, đặc tả ghim, phạm vi operation hai bản đúng như lời giao việc (`intake.md` mục 5, 12); không mở rộng phạm vi | 2026-12-25 | 2027-01-08 | |
-| HITL #1 | orchestrator | Trả lời câu hỏi requirement ở vai PM, chốt thuộc tính `PR-n`; mỗi câu trả lời ghi lý do | 2026-12-25 | 2027-01-08 | |
-| HITL #2 | orchestrator | Duyệt TC, cấu hình fuzz, NC, ngưỡng FG-05; không loại trừ check | 2026-12-25 | 2027-01-08 | |
-| HITL #3 | orchestrator | Bug, severity theo C-16, câu hỏi `spec-drift`, quyết định `noise`; mỗi quyết định ghi lý do | 2026-12-25 | 2027-01-08 | |
+| HITL #0 | orchestrator | Đích, ảnh và digest, đặc tả ghim, phạm vi operation hai bản đúng như lời giao việc (`intake.md` mục 5, 12); không mở rộng phạm vi | 2026-12-25 | 2027-01-08 | 2026-12-25 |
+| HITL #1 | orchestrator | Trả lời câu hỏi requirement ở vai PM, chốt thuộc tính `PR-n`; mỗi câu trả lời ghi lý do | 2026-12-25 | 2027-01-08 | 2026-12-25 |
+| HITL #2 | orchestrator | Duyệt TC, cấu hình fuzz, NC, ngưỡng FG-05; không loại trừ check | 2026-12-25 | 2027-01-08 | 2026-12-25 |
+| HITL #3 | orchestrator | Bug, severity theo C-16, câu hỏi `spec-drift`, quyết định `noise`; mỗi quyết định ghi lý do | 2026-12-25 | 2027-01-08 | 2026-12-25 |
+
+- **Xác nhận 2026-12-25**: chủ đồ án xác nhận cả bốn cổng đúng như các quyết định orchestrator đã ghi: câu trả lời Q3, Q4, Q10, Q12, Q16 giữ nguyên, kế hoạch test bản 1.1, 11 bug cùng severity và priority. Không quyết định nào phải đổi, không cần dòng `HITL #1 (bổ sung 1)` hay lần chính thức mới.
 
 ## Lịch sử thay đổi
 
@@ -57,3 +59,4 @@ Người trả lời: orchestrator ở vai PM theo cổng ủy quyền HITL #1, 
 |---|---|---|
 | 2026-12-25 | Tạo phiếu, bảng Cổng ủy quyền bốn cổng | lời giao việc của chủ đồ án ủy quyền cổng cho orchestrator |
 | 2026-12-25 | Bước 1: Q1 → Q15; sau review bước 1 thêm Q16, Q17, viết lại Q7, Q8, Q12, Q14; trả lời cả 17 câu (HITL #1 ủy quyền) | `reviews/review-test-design.md` A-01, B-01, B-02, B-03, D-01, D-04 |
+| 2026-12-25 | Điền ngày xác nhận của chủ đồ án cho bốn cổng; Q12, Q16 ghi đã xác nhận | chủ đồ án xác nhận bốn cổng ủy quyền |
