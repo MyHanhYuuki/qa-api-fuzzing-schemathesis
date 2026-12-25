@@ -99,6 +99,10 @@ jobs:
         # pass. Exit 2 of run_tests.py (stopped before any work: checker, target, sources, credentials) always fails.
         run: |
           shopt -s nullglob
+          # Schemathesis and the NC-2 proxy run as the image's own non-root user, not the runner's uid: the report
+          # folders that run_tests.py creates must be writable by any uid, or st exits 2 with no report.
+          umask 0000
+          mkdir -p test-results && chmod -R a+rwX test-results
           rc=0
           for d in qa-runs/*/; do
             f="$(basename "$d")"
