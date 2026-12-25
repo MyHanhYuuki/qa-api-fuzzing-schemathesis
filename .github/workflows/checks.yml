@@ -107,7 +107,11 @@ jobs:
           rc=0
           for d in qa-runs/*/; do
             f="$(basename "$d")"
-            code=0; sudo --preserve-env=TS_EMAIL,TS_PASSWORD,QA_DOCKER_CONTEXT,PYTHONDONTWRITEBYTECODE env "PATH=$PATH" "LD_LIBRARY_PATH=$LD_LIBRARY_PATH" python scripts/run_tests.py "$f" --draft || code=$?
+            code=0; sudo --preserve-env=TS_EMAIL,TS_PASSWORD,QA_DOCKER_CONTEXT,PYTHONDONTWRITEBYTECODE env "PATH=$PATH" "LD_LIBRARY_PATH=$LD_LIBRARY_PATH" \
+              sh -c 'umask 0000; exec python scripts/run_tests.py "$1" --draft' _ "$f" || code=$?
+            if [ "$code" -ne 0 ]; then
+              for e in test-results/fuzz-draft/"$f"/run-*/*/st/stderr.txt; do echo "::group::$e"; sudo tail -n 25 "$e"; echo "::endgroup::"; done
+            fi
             sudo chown -R "$(id -u):$(id -g)" test-results
             if [ "$code" -eq 2 ]; then
               rc=1
