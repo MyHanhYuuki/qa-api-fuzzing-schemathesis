@@ -3,7 +3,7 @@
 Nhật ký dùng AI: AI đã làm gì, sai ở đâu, người kiểm soát thế nào.
 
 - **Công cụ**: Claude Code (phiên orchestrator, agent con soát độc lập); không dùng công cụ MCP
-- **Số mục**: 5 (#1 → #5)
+- **Số mục**: 8 (#1 → #8)
 - **Cách ghi**: mỗi mục một dòng ở "Tổng hợp"; mục quan trọng có thêm phần "Chi tiết"
 
 ## Tổng hợp
@@ -15,6 +15,9 @@ Nhật ký dùng AI: AI đã làm gì, sai ở đâu, người kiểm soát th�
 | 3 | 2026-12-25 | Bước 1: khám phá chỉ đọc, câu hỏi | Khoảng 170 `GET` qua `check_target.py`, O-01 → O-13, Q1 → Q17 | Đề xuất Q12 ban đầu trùng hành vi đã quan sát ở sprint5 (oracle từ hành vi); thiếu câu về sản phẩm cho thuê trong tìm kiếm và quyền ghi | qa-reviewer độc lập (agent con) bắt được, Q12 viết lại theo nghiệp vụ, thêm Q16, Q17 (chi tiết #3) |
 | 4 | 2026-12-25 | Cách soát | Intake tự soát trong phiên (cổng ủy quyền, không câu blocking); bước 1, bước 2 + kế hoạch + review khởi động PM, bước 4 + 6 + 7, review cuối do agent con soát độc lập | Gộp lượt soát để giảm chi phí; giới hạn ghi ở từng biên bản | Chủ đồ án xác nhận cổng ủy quyền trước 2027-01-08 |
 | 5 | 2026-12-25 | Lần chính thức trước khi chủ đồ án xác nhận cổng | Đi tiếp theo lời giao việc (chạy trọn pipeline, commit cục bộ) | Review khởi động PM-1, PM-2: câu trả lời oracle Q12, Q16 (và Q3, Q4, Q10) có thể bị đảo sau lần chính thức | Rủi ro làm lại được chấp nhận và ghi ở kế hoạch test mục 11; chủ đồ án xác nhận trước khi công bố repo |
+| 6 | 2026-12-25 | RTM sinh bằng `build_rtm.py` | AC-1, AC-5 ghi "Đạt" dù có 8 bug mở (gồm BUG-08 Critical); bug gắn theo TC nên hiện ở mọi AC của TC-004 | Giới hạn của script (review bước 6 + 7 D-02) | Không sửa tay `rtm.md`; báo cáo hoàn tất mục 5 ghi kết luận AC theo bug đang mở (4/8) |
+| 7 | 2026-12-25 | Lần chính thức thứ nhất | Hồ sơ `run-20261225T035506Z` mang đường dẫn tuyệt đối của máy chạy (khối "Explanation:" của Hypothesis ở NC-3); `check_docs.py` luật 7 không bắt vì JSON escape `\\` | qa-reviewer bước 4 (D-01) và quét riêng tư trước commit | Sửa testware, chạy lần chính thức mới `run-20261225T043259Z`; hồ sơ cũ không commit |
+| 8 | 2026-12-25 | Cassette công bố | Trang lỗi debug HTML trong `vcr-failures.yaml` (1 with-bugs, 4 sprint5) chứa mã nguồn PHP của Toolshop | review cuối (A-01) | `tools/strip_debug_pages.py` gỡ thân trang lỗi, đặt ngoài `scripts/` để mã băm code của lần chính thức không đổi; `compare_draft.py`, `repro.py` vẫn chạy |
 
 ## Chi tiết
 

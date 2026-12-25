@@ -26,7 +26,7 @@ Hai file nói khác nhau: theo thứ tự hiệu lực ở `docs/qa-kit/rules-co
 - Kết quả của feature: `qa-runs/<feature>/` (intake, requirement, spec-review, fuzz-plan, test-cases, triage, defects, rtm, reviews, run-results, evidence)
 - Báo cáo Schemathesis của lần chính thức (đã che token): `schemathesis-report/<feature>/<bản>/`
 - Code test: `tests/properties/<feature>/`, `tests/negative-controls/<feature>/`; phạm vi và cấu hình fuzz: `fuzz/scope.json`; hook xác thực: `fuzz/hooks.py`
-- Script: `scripts/` (nguồn, bộ, chạy, máy kiểm, so sánh, RTM, tái hiện, che token)
+- Script: `scripts/` (nguồn, bộ, chạy, máy kiểm, so sánh, RTM, tái hiện, che token); `tools/strip_debug_pages.py` gỡ trang lỗi debug khỏi cassette công bố, chạy sau mỗi lần chính thức (ngoài `scripts/` để không đổi mã băm code của lần chạy)
 - Kế hoạch test: `docs/ke-hoach-kiem-thu.md`; nhật ký dùng AI: `docs/ai-log.md`; báo cáo hoàn tất: `docs/bao-cao-hoan-tat.md`
 
 ## Lệnh

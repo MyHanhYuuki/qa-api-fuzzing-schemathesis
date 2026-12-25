@@ -2,7 +2,7 @@
 
 Kế hoạch kiểm thử của đồ án fuzz API danh mục và giỏ hàng Toolshop.
 
-- **Phiên bản**: 1.0 · 2026-12-25
+- **Phiên bản**: 1.1 · 2026-12-25
 - **Người duyệt**: chủ đồ án (cổng ủy quyền cho orchestrator) · **Trạng thái**: chờ chủ đồ án duyệt (hạn 2027-01-08); duyệt kế hoạch không nằm trong phạm vi cổng ủy quyền
 - **Phạm vi**: Toolshop release 2.5, API danh mục (products, brands, categories) và giỏ hàng (carts)
 - **Khung**: ISO/IEC/IEEE 29119-3 (mẫu Test Plan), rút gọn
@@ -66,7 +66,7 @@ Kế hoạch kiểm thử của đồ án fuzz API danh mục và giỏ hàng To
 ### 5.1 Quản lý bug: severity và priority
 
 - **Severity**: theo bảng của C-16 (`docs/qa-kit/rules-core.md`); ví dụ của đồ án: Critical = mất, sai tiền; High = 5xx trên dữ liệu hợp lệ của operation chính, lọc trả sai dữ liệu; Medium = 5xx trên dữ liệu biên, tìm kiếm trả thừa; Low = mã trạng thái, schema lệch nhỏ.
-- **Priority**: P1 → P3 theo C-16 (ví dụ của đồ án: P1 = lọc, tìm kiếm trả sai dữ liệu khách nhìn thấy; P2 = 5xx trên dữ liệu biên; P3 = lệch đặc tả không ảnh hưởng khách); hệ thống mẫu không có đội sửa nên bug đề xuất `Deferred` kèm quyết định ở HITL #3.
+- **Priority**: P1 → P3 theo C-16 (ví dụ của đồ án: P1 = vượt đăng nhập, mất dữ liệu, sai tiền giỏ hàng; P2 = lọc, tìm kiếm trả sai dữ liệu khách nhìn thấy nhưng có cách khác, 5xx trên operation khách dùng, kiểu dữ liệu sai của hợp đồng API; P3 = 5xx chỉ gặp khi tự dựng request, lệch đặc tả không ảnh hưởng khách); hệ thống mẫu không có đội sửa nên bug đề xuất `Deferred` kèm quyết định ở HITL #3.
 
 ### 5.2 Cỡ mẫu và số lần lặp
 
@@ -149,6 +149,7 @@ Kế hoạch kiểm thử của đồ án fuzz API danh mục và giỏ hàng To
 | CI chưa từng chạy trên runner cho topic này | Lần push đầu do chủ đồ án theo dõi; ghi kết quả vào báo cáo |
 | Thuộc tính đỏ vì oracle sai | Chạy thuộc tính danh mục cả trên sprint5 làm đối chiếu; tái hiện bằng `curl` |
 | Chủ đồ án đảo câu trả lời oracle (Q12, Q16 …) sau lần chính thức | Chấp nhận rủi ro làm lại (sửa oracle qua HITL #1 bổ sung, lần chính thức mới); ghi ở `docs/ai-log.md` (review khởi động PM-1, PM-2) |
+| Công bố nội dung có bản quyền của Toolshop qua báo cáo (trang lỗi debug trong cassette có mã nguồn, dữ liệu seed trong phản hồi) | `tools/strip_debug_pages.py` gỡ trang lỗi debug khỏi cassette công bố; dữ liệu seed trong phản hồi chờ chủ đồ án quyết trước khi công bố |
 | Rủi ro còn lại: ghi danh mục không token chưa được đo (Q17); giỏ hàng chỉ thử trên sprint5 | Ghi giới hạn ở báo cáo hoàn tất; cải tiến cho đợt bảo mật |
 
 ## 12. Câu hỏi mở và giả định
@@ -188,3 +189,4 @@ Phiên làm việc tương đương họp khởi động, 2026-12-25; chủ trì
 | Ngày | Phiên bản | Thay đổi | Lý do |
 |---|---|---|---|
 | 2026-12-25 | 1.0 | Bản đầu | Mở đồ án |
+| 2026-12-25 | 1.1 | Mục 5.1: ví dụ priority theo đúng tiêu chí P1 của C-16 (tiền, bảo mật, mất dữ liệu, chặn luồng); lọc, tìm kiếm sai có cách khác là P2 | Review bước 6 + 7 D-01: ví dụ P1 cũ trái bảng P1 của C-16 |
