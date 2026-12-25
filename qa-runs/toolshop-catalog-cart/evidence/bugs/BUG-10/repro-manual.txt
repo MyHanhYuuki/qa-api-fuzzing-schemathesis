@@ -1,0 +1,6 @@
+# BUG-10: PR-7a is_rental=false trả sản phẩm cho thuê (lần chính thức)
+Bản with-bugs, CSDL vừa seed trước mỗi lần; GET không cần token; đối chiếu cùng request trên sprint5 ở cuối.
+
+lần 1/2: curl -sS 'http://127.0.0.1:8091/products?is_rental=false' -> HTTP 200, total=3, is_rental: [('Excavator', 1), ('Bulldozer', 1), ('Crane', 1)]
+lần 2/2: curl -sS 'http://127.0.0.1:8091/products?is_rental=false' -> HTTP 200, total=3, is_rental: [('Excavator', 1), ('Bulldozer', 1), ('Crane', 1)]
+sprint5 (đối chiếu): /products {'is_rental': 'false'} -> HTTP 200, total=50, is_rental: [('Combination Pliers', False), ('Pliers', False), ('Bolt Cutters', False), ('Long Nose Pliers', False), ('Slip Joint Pliers', False), ('Claw Hammer with Shock Reduction Grip', False), ('Hammer', False), ('Claw Hammer', False), ('Thor Hammer', False)]

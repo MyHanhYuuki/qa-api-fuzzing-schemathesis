@@ -1,0 +1,5 @@
+# BUG-07: ca 0WNNqf (with-bugs), PUT → HTTP 200 lúc ghi
+curl -sS -X PUT -H 'Accept: */*' -H "Authorization: Bearer $TS_TOKEN" http://127.0.0.1:8091/brands/1
+lần 1/2: HTTP 200 (giống lúc ghi), 16 byte: '{"success":true}'
+lần 2/2: HTTP 200 (giống lúc ghi), 17 byte: '{"success":false}'
+tái hiện 2/2

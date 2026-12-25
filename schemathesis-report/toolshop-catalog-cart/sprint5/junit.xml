@@ -1,0 +1,773 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites errors="0" failures="19" skipped="0" tests="26" time="35.332478">
+  <testsuite name="schemathesis" hostname="30d172b5cb06" errors="0" failures="19" skipped="0" tests="26" time="35.332478">
+    <testcase name="POST /brands" time="2.425821">
+      <failure type="failure" message="ST108">1. Test Case ID: DNdvz3
+
+- ST108 Response violates schema
+
+    {"slug":["A brand already exists with this slug."]} is valid under more than one of the schemas listed in the 'oneOf' keyword
+
+    Validated against the response schema for status code 409.
+
+    Schema:
+
+        {
+            "oneOf": [
+                {
+                    "description": "Field-level conflict from the unique: validator r...
+                    "type": "object",
+                    "example": {
+                        "slug": [
+                            "A brand already exists with this slug."
+                        ]
+                    },
+                    "additionalProperties": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                },
+                {
+                    "description": "Generic conflict from the global Handler (race / ...
+            // Output truncated...
+        }
+
+    Value:
+
+        {
+            "slug": [
+                "A brand already exists with this slug."
+            ]
+        }
+
+[409] Conflict:
+
+    `{"slug":["A brand already exists with this slug."]}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"name": "new brand", "slug": "new-brand"}' http://web/brands</failure>
+      <failure type="failure" message="ST101, ST103, ST202">1. Test Case ID: M9dkv3
+
+- ST202 Schema-valid request rejected
+
+    Valid data should have been accepted
+    Expected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx
+
+[422] Unprocessable Content:
+
+    `{"name":["The name field is required."]}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"slug": "other"}' http://web/brands
+
+2. Test Case ID: wWQbwa
+
+- ST101 Server error
+
+- ST103 Undocumented status code
+
+    Received: 500
+    Documented: 201, 404, 405, 409, 422
+
+[500] Internal Server Error:
+
+    `&lt;!DOCTYPE html&gt;
+    &lt;html lang="en"&gt;
+    &lt;head&gt;
+        &lt;meta charset="utf-8" /&gt;
+        &lt;meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"&gt;
+
+        &lt;title&gt;Toolshop&lt;/title&gt;
+
+        &lt;link
+            rel="icon" type="image/svg+xml"
+            href="data:image/svg+xml,%3Csvg viewBox='0 -.11376601 49.74245785 51.31690859' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='m49.626 11.564a.809.809 0 0 1 .028.209v10.972a.8.8 0 0 1 -.402.694l-9.209 5.302v10.509c0 .286-.152.5 // Output truncated...`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"name": [null], "slug": []}' http://web/brands</failure>
+    </testcase>
+    <testcase name="POST /carts" time="0.063666">
+      <failure type="failure" message="ST204">1. Test Case ID: 7IMl7z
+
+- ST204 Wrong response to undeclared method
+
+    TRACE returned 405 without required `Allow` header
+
+    Add `Allow` header listing supported methods (required by RFC 9110)
+
+[405] Method Not Allowed:
+
+    `&lt;html&gt;
+    &lt;head&gt;&lt;title&gt;405 Not Allowed&lt;/title&gt;&lt;/head&gt;
+    &lt;body&gt;
+    &lt;center&gt;&lt;h1&gt;405 Not Allowed&lt;/h1&gt;&lt;/center&gt;
+    &lt;hr&gt;&lt;center&gt;nginx&lt;/center&gt;
+    &lt;/body&gt;
+    &lt;/html&gt;`
+
+Reproduce with:
+
+    curl -X TRACE -H 'Authorization: [Filtered]' http://web/carts</failure>
+    </testcase>
+    <testcase name="POST /categories" time="3.996529">
+      <failure type="failure" message="ST108">1. Test Case ID: OXRzUw
+
+- ST108 Response violates schema
+
+    {"slug":["A category already exists with this slug."]} is valid under more than one of the schemas listed in the 'oneOf' keyword
+
+    Validated against the response schema for status code 409.
+
+    Schema:
+
+        {
+            "oneOf": [
+                {
+                    "description": "Field-level conflict from the unique: validator r...
+                    "type": "object",
+                    "example": {
+                        "slug": [
+                            "A brand already exists with this slug."
+                        ]
+                    },
+                    "additionalProperties": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                },
+                {
+                    "description": "Generic conflict from the global Handler (race / ...
+            // Output truncated...
+        }
+
+    Value:
+
+        {
+            "slug": [
+                "A category already exists with this slug."
+            ]
+        }
+
+[409] Conflict:
+
+    `{"slug":["A category already exists with this slug."]}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"name": "new category", "slug": "new-category", "parent_id": ""}' http://web/categories</failure>
+      <failure type="failure" message="ST101, ST103, ST202">1. Test Case ID: cG2WOA
+
+- ST202 Schema-valid request rejected
+
+    Valid data should have been accepted
+    Expected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx
+
+[422] Unprocessable Content:
+
+    `{"name":["The name field is required."],"slug":["The slug field is required."]}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"\u001f": {"A": {}, "\u00d2\u00ba8\u00115\udbe2\udd20\u009c\ud810\udf38h": "\u000b\u001b\u00d8@5'"'"'/\u00b2\ud938\uddcd\u008b\u00aa\u00cbj\u007f,\u009b\ud82a\uded1\u009c\u0085\u00ab\ud92f\udf1d", "": [2.9920337484025036e+16, -3.613321129489461e+16, -264292877]}, "\u0000\u0095\udb22\uddef\ud89e\ude38H": {"\ud9a3\udec9f)vW": null, "__proto__": {"": 7.278075357619721e+207, "\uda53\udc77\u001e\u00ed\ud984\uded9\u00e8`\u00c4\ud83b\uddd8\udb66\udf3c\uda30\udcc9\udb54\uddf6x\r": null, "\u0084\u0082\ud88e\ude50\u00c0": -1.206689197704905e+16}, "\u00d8": ["\u00cc^\u00a7\u00ee\u00dbK\u00ed\n\u0096\u0003"]}, "parent_id": "01MANQPYMZ6HRGXR99YC4QKX08"}' http://web/categories
+
+2. Test Case ID: 3BBmP5
+
+- ST101 Server error
+
+- ST103 Undocumented status code
+
+    Received: 500
+    Documented: 201, 404, 405, 409, 422
+
+[500] Internal Server Error:
+
+    `&lt;!DOCTYPE html&gt;
+    &lt;html lang="en"&gt;
+    &lt;head&gt;
+        &lt;meta charset="utf-8" /&gt;
+        &lt;meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"&gt;
+
+        &lt;title&gt;Toolshop&lt;/title&gt;
+
+        &lt;link
+            rel="icon" type="image/svg+xml"
+            href="data:image/svg+xml,%3Csvg viewBox='0 -.11376601 49.74245785 51.31690859' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='m49.626 11.564a.809.809 0 0 1 .028.209v10.972a.8.8 0 0 1 -.402.694l-9.209 5.302v10.509c0 .286-.152.5 // Output truncated...`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"name": [null], "slug": []}' http://web/categories</failure>
+    </testcase>
+    <testcase name="PUT /brands/{brandId}" time="1.031213">
+      <failure type="failure" message="ST204">1. Test Case ID: kPHW7f
+
+- ST204 Wrong response to undeclared method
+
+    TRACE returned 405 without required `Allow` header
+
+    Add `Allow` header listing supported methods (required by RFC 9110)
+
+[405] Method Not Allowed:
+
+    `&lt;html&gt;
+    &lt;head&gt;&lt;title&gt;405 Not Allowed&lt;/title&gt;&lt;/head&gt;
+    &lt;body&gt;
+    &lt;center&gt;&lt;h1&gt;405 Not Allowed&lt;/h1&gt;&lt;/center&gt;
+    &lt;hr&gt;&lt;center&gt;nginx&lt;/center&gt;
+    &lt;/body&gt;
+    &lt;/html&gt;`
+
+Reproduce with:
+
+    curl -X TRACE -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"name": "new brand", "slug": "new-brand"}' http://web/brands/0</failure>
+      <failure type="failure" message="ST202">1. Test Case ID: XLMlEB
+
+- ST202 Schema-valid request rejected
+
+    Valid data should have been accepted
+    Expected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx
+    Hint: The request body contains 1 additional property not defined in the schema (``). The server appears to reject properties the schema allows. Declare `additionalProperties: false` if extras are not accepted, or make the server ignore unknown fields.
+
+[422] Unprocessable Content:
+
+    `{"slug":["The slug field must only contain letters, numbers, dashes, and underscores.","The slug field must be a string."]}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"": null, "name": "new brand", "slug": ""}' http://web/brands/%3C%14%7C%01</failure>
+    </testcase>
+    <testcase name="GET /brands" time="0.085291" />
+    <testcase name="GET /brands/search" time="0.615878">
+      <failure type="failure" message="ST201">1. Test Case ID: Ph1KoH
+
+- ST201 Schema-violating request accepted
+
+    Invalid data should have been rejected
+    Expected: 400, 401, 403, 404, 405, 406, 409, 415, 422, 428, 429, 5xx
+    Invalid component: Missing `q` at query
+
+[200] OK:
+
+    `[{"id":"01MANQPYDSPS7XZRMADPSZSCCS","name":"ForgeFlex Tools","slug":"forgeflex-tools"},{"id":"01MANQPYDSPS7XZRMADPSZSCCT","name":"MightyCraft Hardware","slug":"mightycraft-hardware"},{"id":"01manqq9a7cdafqstz7rw6q7v8","name":"new brand","slug":"new-brand"}]`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' http://web/brands/search</failure>
+    </testcase>
+    <testcase name="GET /categories" time="0.078443" />
+    <testcase name="GET /categories/search" time="0.615113">
+      <failure type="failure" message="ST201">1. Test Case ID: Xbis4z
+
+- ST201 Schema-violating request accepted
+
+    Invalid data should have been rejected
+    Expected: 400, 401, 403, 404, 405, 406, 409, 415, 422, 428, 429, 5xx
+    Invalid component: Missing `q` at query
+
+[200] OK:
+
+    `[{"id":"01MANQPYMZ6HRGXR99YC4QKX08","name":"Hand Tools","slug":"hand-tools","parent_id":null,"sub_categories":[{"id":"01MANQPYN6DRYS23ZM90GHV39P","name":"Hammer","slug":"hammer","parent_id":"01MANQPYMZ6HRGXR99YC4QKX08","sub_categories":[]},{"id":"01MANQPYN6DRYS23ZM90GHV39Q","name":"Hand Saw","slug":"hand-saw","parent_id":"01MANQPYMZ6HRGXR99YC4QKX08","sub_categories":[]},{"id":"01MANQPYN6DRYS23ZM90GHV39R","name":"Wrench","slug":"wrench","parent_id":"01MANQPYMZ6HRGXR99YC4QKX08","sub_categories":[]},{"id":"01M // Output truncated...`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' http://web/categories/search</failure>
+      <failure type="failure" message="ST101, ST103">1. Test Case ID: OK6Nrs
+
+- ST101 Server error
+
+- ST103 Undocumented status code
+
+    Received: 500
+    Documented: 200, 404, 405
+
+[500] Internal Server Error:
+
+    `{"message":"Something went wrong"}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' 'http://web/categories/search?q=000%28'</failure>
+    </testcase>
+    <testcase name="GET /categories/tree" time="0.554515">
+      <failure type="failure" message="ST204">1. Test Case ID: wDCJgc
+
+- ST204 Wrong response to undeclared method
+
+    TRACE returned 405 without required `Allow` header
+
+    Add `Allow` header listing supported methods (required by RFC 9110)
+
+[405] Method Not Allowed:
+
+    `&lt;html&gt;
+    &lt;head&gt;&lt;title&gt;405 Not Allowed&lt;/title&gt;&lt;/head&gt;
+    &lt;body&gt;
+    &lt;center&gt;&lt;h1&gt;405 Not Allowed&lt;/h1&gt;&lt;/center&gt;
+    &lt;hr&gt;&lt;center&gt;nginx&lt;/center&gt;
+    &lt;/body&gt;
+    &lt;/html&gt;`
+
+Reproduce with:
+
+    curl -X TRACE -H 'Authorization: [Filtered]' 'http://web/categories/tree?by_category_slug='</failure>
+    </testcase>
+    <testcase name="GET /products" time="2.391438">
+      <failure type="failure" message="ST108">1. Test Case ID: 7C3K12
+
+- ST108 Response violates schema
+
+    25 is not of type "boolean"
+
+    Validated against the response schema for status code 200.
+
+    Schema at /components/schemas/ProductResponse/properties/in_stock:
+
+        {
+            "type": "boolean",
+            "example": 0
+        }
+
+    Value:
+
+        25
+
+[200] OK:
+
+    `{"current_page":1,"data":[{"id":"01MANQPYNQWPDAZFXB86GEDJ7H","name":"Combination Pliers","description":"Versatile combination pliers designed for gripping, bending, and cutting wire with ease. Featuring chrome vanadium steel construction with induction-hardened cutting edges, these pliers deliver excellent grip and leverage for a wide range of tasks. The precision-machined jaws combine flat gripping surfaces with a pipe-grip section and integrated wire cutter for true multi-purpose functionality. Ergonomic  // Output truncated...`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' 'http://web/products?by_brand=&amp;by_category=&amp;is_rental=&amp;between=&amp;sort=&amp;page=0'</failure>
+      <failure type="failure" message="ST101, ST103, ST108, ST201">1. Test Case ID: FZVx7A
+
+- ST101 Server error
+
+- ST103 Undocumented status code
+
+    Received: 500
+    Documented: 200, 404, 405
+
+[500] Internal Server Error:
+
+    `{"message":"Something went wrong"}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' 'http://web/products?page=2019&amp;sort=7%C3%90%C3%837%26%F2%8F%A7%A5%0F%C2%97&amp;%F1%93%AC%98%F2%8E%B9%8F%F3%83%93%9D%F2%BC%9A%9E%C3%A3%C2%B6%C3%85%F0%9C%86%90%60=%F4%84%8D%A0r%C3%B8W%11F%3D%13'
+
+2. Test Case ID: sbFye1
+
+- ST108 Response violates schema (2 violations)
+
+    null is not of type "integer"
+
+    Validated against the response schema for status code 200.
+
+    Schema at /properties/from:
+
+        {
+            "type": "integer",
+            "example": 1
+        }
+
+    Value:
+
+        null
+
+    null is not of type "integer"
+
+    Validated against the response schema for status code 200.
+
+    Schema at /properties/to:
+
+        {
+            "type": "integer",
+            "example": 1
+        }
+
+    Value:
+
+        null
+
+[200] OK:
+
+    `{"current_page":1,"data":[],"from":null,"last_page":1,"per_page":9,"to":null,"total":0}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' 'http://web/products?page=false&amp;sort=&amp;is_rental=&amp;by_brand=&amp;by_category=%02%F3%80%BA%90&amp;between='
+
+3. Test Case ID: mORpHB
+
+- ST201 Schema-violating request accepted
+
+    Invalid data should have been rejected
+    Expected: 400, 401, 403, 404, 405, 406, 409, 415, 422, 428, 429, 5xx
+    Invalid component: parameter `page` in query - violates `type` at /properties/page (was integer, became boolean)
+
+[200] OK:
+
+    `{"current_page":1,"data":[{"id":"01MANQPYNQWPDAZFXB86GEDJ7H","name":"Combination Pliers","description":"Versatile combination pliers designed for gripping, bending, and cutting wire with ease. Featuring chrome vanadium steel construction with induction-hardened cutting edges, these pliers deliver excellent grip and leverage for a wide range of tasks. The precision-machined jaws combine flat gripping surfaces with a pipe-grip section and integrated wire cutter for true multi-purpose functionality. Ergonomic  // Output truncated...`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' 'http://web/products?page=false'</failure>
+    </testcase>
+    <testcase name="GET /products/search" time="0.944940">
+      <failure type="failure" message="ST108">1. Test Case ID: c1drGh
+
+- ST108 Response violates schema (2 violations)
+
+    null is not of type "integer"
+
+    Validated against the response schema for status code 200.
+
+    Schema at /properties/from:
+
+        {
+            "type": "integer",
+            "example": 1
+        }
+
+    Value:
+
+        null
+
+    null is not of type "integer"
+
+    Validated against the response schema for status code 200.
+
+    Schema at /properties/to:
+
+        {
+            "type": "integer",
+            "example": 1
+        }
+
+    Value:
+
+        null
+
+[200] OK:
+
+    `{"current_page":1,"data":[],"from":null,"last_page":1,"per_page":9,"to":null,"total":0}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' 'http://web/products/search?q=&amp;page=0'</failure>
+      <failure type="failure" message="ST201">1. Test Case ID: 3STyUc
+
+- ST201 Schema-violating request accepted
+
+    Invalid data should have been rejected
+    Expected: 400, 401, 403, 404, 405, 406, 409, 415, 422, 428, 429, 5xx
+    Invalid component: parameter `q` in query - violates `additionalProperties`, `required` (was q)
+
+[200] OK:
+
+    `{"current_page":1,"data":[],"from":null,"last_page":1,"per_page":9,"to":null,"total":0}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' 'http://web/products/search?=false'</failure>
+    </testcase>
+    <testcase name="DELETE /brands/{brandId}" time="0.687851" />
+    <testcase name="POST /carts/{id}" time="1.042999">
+      <failure type="failure" message="ST204">1. Test Case ID: xWXRLt
+
+- ST204 Wrong response to undeclared method
+
+    TRACE returned 405 without required `Allow` header
+
+    Add `Allow` header listing supported methods (required by RFC 9110)
+
+[405] Method Not Allowed:
+
+    `&lt;html&gt;
+    &lt;head&gt;&lt;title&gt;405 Not Allowed&lt;/title&gt;&lt;/head&gt;
+    &lt;body&gt;
+    &lt;center&gt;&lt;h1&gt;405 Not Allowed&lt;/h1&gt;&lt;/center&gt;
+    &lt;hr&gt;&lt;center&gt;nginx&lt;/center&gt;
+    &lt;/body&gt;
+    &lt;/html&gt;`
+
+Reproduce with:
+
+    curl -X TRACE -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"product_id": "01HHJC7RERZ0M3VDGS6X9HM33A", "quantity": 1}' http://web/carts/01manqqbwkm2hyf2498dxqactq</failure>
+    </testcase>
+    <testcase name="POST /products" time="1.127880">
+      <failure type="failure" message="ST202">1. Test Case ID: ZNYyfF
+
+- ST202 Schema-valid request rejected
+
+    Valid data should have been accepted
+    Expected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx
+
+[422] Unprocessable Content:
+
+    `{"name":["The name field is required."],"description":["The description field must be a string."]}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"price": 1.99, "category_id": "01JFG8Q5XKZJY4BEYQ87PC2Q1Y", "brand_id": "01JFG8Q5XKZJY4BEYQ87PC2Q1Y", "product_image_id": "01JFG8Q5XKZJY4BEYQ87PC2Q1Y", "co2_rating": "A", "name": "", "description": "", "is_location_offer": false, "is_rental": false}' http://web/products</failure>
+      <failure type="failure" message="ST101, ST103">1. Test Case ID: zBApVO
+
+- ST101 Server error
+
+- ST103 Undocumented status code
+
+    Received: 500
+    Documented: 200, 404, 405, 422
+
+[500] Internal Server Error:
+
+    `{"message":"Something went wrong"}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"brand_id": "+\u001c\u00ba\u00b6'"'"'", "category_id": "\u001c\u00b5N\u0019\u00df", "product_image_id": "01MANQPYNDS43PVN4YQTBRSD8T", "price": 0.0, "co2_rating": "", "is_location_offer": false, "description": "A dependable standard claw hammer suitable for driving and removing nails in everyday construction, carpentry, and home improvement projects. The 350g carbon steel head is drop-forged and heat-treated for maximum hardness, then fitted to a traditional wooden handle that provides natural shock absorption with each strike. Well-balanced weight distribution between the head and handle ensures accurate strikes with minimal wrist effort, reducing fatigue during repetitive nailing tasks. The polished face resists rust and provides a smooth surface that drives nails cleanly without leaving marks on finish materials. A gently curved claw provides reliable nail extraction leverage without excessive force. This versatile hammer belongs in every toolbox, from professional carpentry workshops to home garages and apartment maintenance kits.", "name": "new brand", "is_rental": false}' http://web/products</failure>
+    </testcase>
+    <testcase name="PUT /carts/{cartId}/product/quantity" time="1.083520">
+      <failure type="failure" message="ST204">1. Test Case ID: 5q7wWM
+
+- ST204 Wrong response to undeclared method
+
+    TRACE returned 405 without required `Allow` header
+
+    Add `Allow` header listing supported methods (required by RFC 9110)
+
+[405] Method Not Allowed:
+
+    `&lt;html&gt;
+    &lt;head&gt;&lt;title&gt;405 Not Allowed&lt;/title&gt;&lt;/head&gt;
+    &lt;body&gt;
+    &lt;center&gt;&lt;h1&gt;405 Not Allowed&lt;/h1&gt;&lt;/center&gt;
+    &lt;hr&gt;&lt;center&gt;nginx&lt;/center&gt;
+    &lt;/body&gt;
+    &lt;/html&gt;`
+
+Reproduce with:
+
+    curl -X TRACE -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"product_id": "01HHJC7RERZ0M3VDGS6X9HM33A", "quantity": 1}' http://web/carts/01manqqbwkm2hyf2498dxqactq/product/quantity</failure>
+    </testcase>
+    <testcase name="PUT /categories/{categoryId}" time="1.240667">
+      <failure type="failure" message="ST204">1. Test Case ID: u4maE8
+
+- ST204 Wrong response to undeclared method
+
+    TRACE returned 405 without required `Allow` header
+
+    Add `Allow` header listing supported methods (required by RFC 9110)
+
+[405] Method Not Allowed:
+
+    `&lt;html&gt;
+    &lt;head&gt;&lt;title&gt;405 Not Allowed&lt;/title&gt;&lt;/head&gt;
+    &lt;body&gt;
+    &lt;center&gt;&lt;h1&gt;405 Not Allowed&lt;/h1&gt;&lt;/center&gt;
+    &lt;hr&gt;&lt;center&gt;nginx&lt;/center&gt;
+    &lt;/body&gt;
+    &lt;/html&gt;`
+
+Reproduce with:
+
+    curl -X TRACE -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"name": "new category", "slug": "new-category", "parent_id": "01MANQPYMZ6HRGXR99YC4QKX08"}' http://web/categories/0</failure>
+      <failure type="failure" message="ST202">1. Test Case ID: mkVf5K
+
+- ST202 Schema-valid request rejected
+
+    Valid data should have been accepted
+    Expected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx
+
+[422] Unprocessable Content:
+
+    `{"name":["The name field must be a string."]}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"name": "", "parent_id": "01MANQPYMZ6HRGXR99YC4QKX08", "slug": "new-brand"}' http://web/categories/0</failure>
+    </testcase>
+    <testcase name="PUT /products/{productId}" time="1.773773">
+      <failure type="failure" message="ST202">1. Test Case ID: HEqx8y
+
+- ST202 Schema-valid request rejected
+
+    Valid data should have been accepted
+    Expected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx
+
+[422] Unprocessable Content:
+
+    `{"name":["The name field must be a string."],"description":["The description field must be a string."]}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"price": 1.99, "category_id": "01JFG8Q5XKZJY4BEYQ87PC2Q1Y", "brand_id": "01JFG8Q5XKZJY4BEYQ87PC2Q1Y", "product_image_id": "01JFG8Q5XKZJY4BEYQ87PC2Q1Y", "co2_rating": "A", "name": "", "description": "", "is_location_offer": false, "is_rental": false}' http://web/products/0</failure>
+      <failure type="failure" message="ST101, ST103">1. Test Case ID: rFzMYL
+
+- ST101 Server error
+
+- ST103 Undocumented status code
+
+    Received: 500
+    Documented: 200, 404, 405, 422
+
+[500] Internal Server Error:
+
+    `&lt;!DOCTYPE html&gt;
+    &lt;html lang="en"&gt;
+    &lt;head&gt;
+        &lt;meta charset="utf-8" /&gt;
+        &lt;meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"&gt;
+
+        &lt;title&gt;Toolshop&lt;/title&gt;
+
+        &lt;link
+            rel="icon" type="image/svg+xml"
+            href="data:image/svg+xml,%3Csvg viewBox='0 -.11376601 49.74245785 51.31690859' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='m49.626 11.564a.809.809 0 0 1 .028.209v10.972a.8.8 0 0 1 -.402.694l-9.209 5.302v10.509c0 .286-.152.5 // Output truncated...`
+
+Reproduce with:
+
+    curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"\u5248y\u0098\u00ea\u00b2": [null, ["\u00ad", 1.5230563951474888e+16, false], null], "name": {}, "category_id": "", "brand_id": {}, "price": 2.0212871671240363e-99, "is_rental": true}' http://web/products/%C2%87%C3%98%C3%A0%C3%A1%C3%89%C2%AB%C2%B1%C2%9E%C3%A4</failure>
+    </testcase>
+    <testcase name="GET /brands/{brandId}" time="0.884470" />
+    <testcase name="GET /carts/{cartId}" time="0.536469">
+      <failure type="failure" message="ST204">1. Test Case ID: 3GHVDO
+
+- ST204 Wrong response to undeclared method
+
+    TRACE returned 405 without required `Allow` header
+
+    Add `Allow` header listing supported methods (required by RFC 9110)
+
+[405] Method Not Allowed:
+
+    `&lt;html&gt;
+    &lt;head&gt;&lt;title&gt;405 Not Allowed&lt;/title&gt;&lt;/head&gt;
+    &lt;body&gt;
+    &lt;center&gt;&lt;h1&gt;405 Not Allowed&lt;/h1&gt;&lt;/center&gt;
+    &lt;hr&gt;&lt;center&gt;nginx&lt;/center&gt;
+    &lt;/body&gt;
+    &lt;/html&gt;`
+
+Reproduce with:
+
+    curl -X TRACE -H 'Authorization: [Filtered]' http://web/carts/01manqqbwkm2hyf2498dxqactq</failure>
+    </testcase>
+    <testcase name="GET /products/{productId}" time="0.253746">
+      <failure type="failure" message="ST108">1. Test Case ID: tetewx
+
+- ST108 Response violates schema
+
+    25 is not of type "boolean"
+
+    Validated against the response schema for status code 200.
+
+    Schema at /components/schemas/ProductResponse/properties/in_stock:
+
+        {
+            "type": "boolean",
+            "example": 0
+        }
+
+    Value:
+
+        25
+
+[200] OK:
+
+    `{"id":"01MANQPYP0YK26B99TQ5X8T995","name":"Claw Hammer with Shock Reduction Grip","description":"Ergonomic claw hammer featuring an advanced shock reduction grip system that absorbs up to 70% of impact vibrations, protecting your wrist, elbow, and shoulder during prolonged nailing sessions. The 450g carbon steel head is precision-balanced and heat-treated for maximum hardness, ensuring accurate nail driving with minimal effort on every swing. The curved claw design effortlessly removes nails without damagin // Output truncated...`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' http://web/products/01MANQPYP0YK26B99TQ5X8T995</failure>
+    </testcase>
+    <testcase name="GET /products/{productId}/related" time="0.965801">
+      <failure type="failure" message="ST101, ST103">1. Test Case ID: dfScSn
+
+- ST101 Server error
+
+- ST103 Undocumented status code
+
+    Received: 500
+    Documented: 200, 404, 405
+
+[500] Internal Server Error:
+
+    `&lt;!DOCTYPE html&gt;
+    &lt;html lang="en"&gt;
+    &lt;head&gt;
+        &lt;meta charset="utf-8" /&gt;
+        &lt;meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"&gt;
+
+        &lt;title&gt;Toolshop&lt;/title&gt;
+
+        &lt;link
+            rel="icon" type="image/svg+xml"
+            href="data:image/svg+xml,%3Csvg viewBox='0 -.11376601 49.74245785 51.31690859' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='m49.626 11.564a.809.809 0 0 1 .028.209v10.972a.8.8 0 0 1 -.402.694l-9.209 5.302v10.509c0 .286-.152.5 // Output truncated...`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' http://web/products/0/related</failure>
+    </testcase>
+    <testcase name="DELETE /carts/{cartId}" time="0.863975" />
+    <testcase name="DELETE /carts/{cartId}/product/{productId}" time="0.479142">
+      <failure type="failure" message="ST204">1. Test Case ID: nGrJjw
+
+- ST204 Wrong response to undeclared method
+
+    TRACE returned 405 without required `Allow` header
+
+    Add `Allow` header listing supported methods (required by RFC 9110)
+
+[405] Method Not Allowed:
+
+    `&lt;html&gt;
+    &lt;head&gt;&lt;title&gt;405 Not Allowed&lt;/title&gt;&lt;/head&gt;
+    &lt;body&gt;
+    &lt;center&gt;&lt;h1&gt;405 Not Allowed&lt;/h1&gt;&lt;/center&gt;
+    &lt;hr&gt;&lt;center&gt;nginx&lt;/center&gt;
+    &lt;/body&gt;
+    &lt;/html&gt;`
+
+Reproduce with:
+
+    curl -X TRACE -H 'Authorization: [Filtered]' http://web/carts/0/product/0</failure>
+    </testcase>
+    <testcase name="DELETE /categories/{categoryId}" time="0.598523" />
+    <testcase name="DELETE /products/{productId}" time="0.626694" />
+    <testcase name="Stateful tests" time="10.364122">
+      <failure type="failure" message="ST108">1. Test Case ID: 3pDZoo
+
+- ST108 Response violates schema
+
+    25 is not of type "boolean"
+
+    Validated against the response schema for status code 200.
+
+    Schema at /components/schemas/ProductResponse/properties/in_stock:
+
+        {
+            "type": "boolean",
+            "example": 0
+        }
+
+    Value:
+
+        25
+
+[200] OK:
+
+    `{"current_page":1,"data":[{"id":"01MANQPYNQWPDAZFXB86GEDJ7H","name":"Combination Pliers","description":"Versatile combination pliers designed for gripping, bending, and cutting wire with ease. Featuring chrome vanadium steel construction with induction-hardened cutting edges, these pliers deliver excellent grip and leverage for a wide range of tasks. The precision-machined jaws combine flat gripping surfaces with a pipe-grip section and integrated wire cutter for true multi-purpose functionality. Ergonomic  // Output truncated...`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' 'http://web/products/search?page=-86&amp;q=%24%5B%C3%B2'</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

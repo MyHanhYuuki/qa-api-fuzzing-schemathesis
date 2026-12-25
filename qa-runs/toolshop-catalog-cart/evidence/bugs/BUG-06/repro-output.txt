@@ -1,0 +1,5 @@
+# BUG-06: ca 09VLWO (with-bugs), POST → HTTP 409 lúc ghi
+curl -sS -X POST -H 'Accept: */*' -H 'Content-Type: application/json' -H "Authorization: Bearer $TS_TOKEN" --data-raw '{"name": "new brand", "slug": "new-brand"}' http://127.0.0.1:8091/brands
+lần 1/2: HTTP 201 (khác lúc ghi), 47 byte: '{"name":"new brand","slug":"new-brand","id":11}'
+lần 2/2: HTTP 409 (giống lúc ghi), 51 byte: '{"slug":["A brand already exists with this slug."]}'
+tái hiện 1/2

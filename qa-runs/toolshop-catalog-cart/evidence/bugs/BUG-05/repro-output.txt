@@ -1,0 +1,5 @@
+# BUG-05: ca lvwqop (with-bugs), GET → HTTP 500 lúc ghi
+curl -sS -X GET -H 'Accept: */*' -H "Authorization: Bearer $TS_TOKEN" 'http://127.0.0.1:8091/brands/search?q=%C3%84%C3%B0%F1%B9%BA%9A%C3%8Dp%C3%93%C2%BE%C3%B7P%40'
+lần 1/2: HTTP 500 (giống lúc ghi), 34 byte: '{"message":"Something went wrong"}'
+lần 2/2: HTTP 500 (giống lúc ghi), 34 byte: '{"message":"Something went wrong"}'
+tái hiện 2/2

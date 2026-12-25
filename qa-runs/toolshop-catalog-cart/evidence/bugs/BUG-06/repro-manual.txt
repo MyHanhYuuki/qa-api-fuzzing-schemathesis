@@ -1,0 +1,16 @@
+# BUG-06: hãng tên chuỗi 0 được trả name kiểu số 0 (with-bugs, CSDL vừa seed trước mỗi lần)
+Lệnh (token qua biến $TS_TOKEN, không ghi giá trị):
+curl -sS -X POST -H 'Content-Type: application/json' -H "Authorization: Bearer $TS_TOKEN" --data-raw '{"name": "0", "slug": "so-khong"}' http://127.0.0.1:8091/brands
+curl -sS http://127.0.0.1:8091/brands/<id vừa tạo>
+
+with-bugs lần 1/2: POST HTTP 201 {"name":0,"slug":"so-khong","id":11} | GET HTTP 200 {"id":11,"name":0,"slug":"so-khong"}
+with-bugs lần 2/2: POST HTTP 201 {"name":0,"slug":"so-khong","id":11} | GET HTTP 200 {"id":11,"name":0,"slug":"so-khong"}
+sprint5 (đối chiếu) lần 1/2: POST HTTP 201 {"name":"0","slug":"so-khong","id":"01manp2j2zgfhzpfmnf6qjbmz5"} | GET HTTP 200 {"id":"01manp2j2zgfhzpfmnf6qjbmz5","name":"0","slug":"so-khong"}
+sprint5 (đối chiếu) lần 2/2: POST HTTP 201 {"name":"0","slug":"so-khong","id":"01manp2yr9mmxbykcdpzx7e2y4"} | GET HTTP 200 {"id":"01manp2yr9mmxbykcdpzx7e2y4","name":"0","slug":"so-khong"}
+
+# Biến thể: slug chuỗi số '007' đọc lại thành số 7 (mất số 0 đầu), CSDL vừa seed trước mỗi lần
+curl -sS -X POST -H 'Content-Type: application/json' -H "Authorization: Bearer $TS_TOKEN" --data-raw '{"name": "Hang 007", "slug": "007"}' http://127.0.0.1:8091/brands
+with-bugs lần 1/2: POST HTTP 201 {"name":"Hang 007","slug":7,"id":11} | GET slug=7
+with-bugs lần 2/2: POST HTTP 201 {"name":"Hang 007","slug":7,"id":11} | GET slug=7
+sprint5 lần 1/2: POST HTTP 201 {"name":"Hang 007","slug":"007","id":"01manr0q7rpmj99gdz7twq1cyq"} | GET slug='007'
+sprint5 lần 2/2: POST HTTP 201 {"name":"Hang 007","slug":"007","id":"01manr10p6zvep9g455afkpz4y"} | GET slug='007'

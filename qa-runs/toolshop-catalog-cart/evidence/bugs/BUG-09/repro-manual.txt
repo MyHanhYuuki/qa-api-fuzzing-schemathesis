@@ -1,0 +1,8 @@
+# BUG-09: PR-6 tìm kiếm khớp mô tả: ví dụ thu nhỏ keyword='adju' (lần chính thức)
+Bản with-bugs, CSDL vừa seed trước mỗi lần; GET không cần token; đối chiếu cùng request trên sprint5 ở cuối.
+
+lần 1/2: curl -sS 'http://127.0.0.1:8091/products/search?q=adju' -> HTTP 200, total=6, name: ['Adjustable Wrench', 'Bolt Cutters', 'Slip Joint Pliers', 'Mini Screwdriver', 'Circular Saw', 'Cordless Drill 20V']
+lần 1/2: curl -sS 'http://127.0.0.1:8091/products/search?q=steel' -> HTTP 200, total=18, name: ['Pliers', 'Long Nose Pliers', 'Combination Pliers', 'Bolt Cutters', 'Slip Joint Pliers', 'Claw Hammer with Shock Reduction Grip', 'Hammer', 'Claw Hammer', 'Sledgehammer']
+lần 2/2: curl -sS 'http://127.0.0.1:8091/products/search?q=adju' -> HTTP 200, total=6, name: ['Adjustable Wrench', 'Bolt Cutters', 'Slip Joint Pliers', 'Mini Screwdriver', 'Circular Saw', 'Cordless Drill 20V']
+lần 2/2: curl -sS 'http://127.0.0.1:8091/products/search?q=steel' -> HTTP 200, total=18, name: ['Pliers', 'Long Nose Pliers', 'Combination Pliers', 'Bolt Cutters', 'Slip Joint Pliers', 'Claw Hammer with Shock Reduction Grip', 'Hammer', 'Claw Hammer', 'Sledgehammer']
+sprint5 (đối chiếu): /products/search {'q': 'adju'} -> HTTP 200, total=1, name: ['Adjustable Wrench']

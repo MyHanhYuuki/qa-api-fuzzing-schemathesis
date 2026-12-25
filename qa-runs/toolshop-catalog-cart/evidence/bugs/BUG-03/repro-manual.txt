@@ -1,0 +1,9 @@
+# BUG-03: id sản phẩm không tồn tại ở /related (CSDL vừa seed); GET không token
+lần 1/2: GET http://127.0.0.1:8091/products/200/related -> HTTP 500, 863390 byte, stack trace: 1
+lần 1/2: GET http://127.0.0.1:8091/products/1/related -> HTTP 200, 5367 byte, stack trace: 0
+lần 1/2: GET http://127.0.0.1:8092/products/01AAAAAAAAAAAAAAAAAAAAAAAA/related -> HTTP 500, 889828 byte, stack trace: 1
+lần 1/2: GET http://127.0.0.1:8091/products/200 -> HTTP 404, 38 byte, stack trace: 0
+lần 2/2: GET http://127.0.0.1:8091/products/200/related -> HTTP 500, 863390 byte, stack trace: 1
+lần 2/2: GET http://127.0.0.1:8091/products/1/related -> HTTP 200, 5367 byte, stack trace: 0
+lần 2/2: GET http://127.0.0.1:8092/products/01AAAAAAAAAAAAAAAAAAAAAAAA/related -> HTTP 500, 889834 byte, stack trace: 1
+lần 2/2: GET http://127.0.0.1:8091/products/200 -> HTTP 404, 38 byte, stack trace: 0

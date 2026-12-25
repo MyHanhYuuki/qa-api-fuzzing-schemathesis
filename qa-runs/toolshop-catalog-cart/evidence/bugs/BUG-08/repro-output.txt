@@ -1,0 +1,5 @@
+# BUG-08: ca AmIwLm (with-bugs), DELETE → HTTP 409 lúc ghi
+curl -sS -X DELETE -H 'Accept: */*' http://127.0.0.1:8091/brands/1
+lần 1/2: HTTP 409 (giống lúc ghi), 70 byte: '{"success":false,"message":"Seems like this brand is used elsewhere."}'
+lần 2/2: HTTP 409 (giống lúc ghi), 70 byte: '{"success":false,"message":"Seems like this brand is used elsewhere."}'
+tái hiện 2/2

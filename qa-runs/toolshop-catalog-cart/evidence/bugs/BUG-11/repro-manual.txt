@@ -1,0 +1,6 @@
+# BUG-11: PR-7b by_brand trả sản phẩm cho thuê: hãng thứ nhất của GET /brands (id 1), trang 3 (lần chính thức)
+Bản with-bugs, CSDL vừa seed trước mỗi lần; GET không cần token; đối chiếu cùng request trên sprint5 ở cuối.
+
+lần 1/2: curl -sS 'http://127.0.0.1:8091/products?by_brand=1&page=3' -> HTTP 200, total=27, is_rental: [('Circular Saw', 0), ('Random Orbit Sander', 0), ('Cordless Drill 20V', 0), ('Cordless Drill 24V', 0), ('Cordless Drill 18V', 0), ('Cordless Drill 12V', 0), ('Excavator', 1), ('Bulldozer', 1), ('Crane', 1)]
+lần 2/2: curl -sS 'http://127.0.0.1:8091/products?by_brand=1&page=3' -> HTTP 200, total=27, is_rental: [('Circular Saw', 0), ('Random Orbit Sander', 0), ('Cordless Drill 20V', 0), ('Cordless Drill 24V', 0), ('Cordless Drill 18V', 0), ('Cordless Drill 12V', 0), ('Excavator', 1), ('Bulldozer', 1), ('Crane', 1)]
+sprint5 (đối chiếu): /products {'by_brand': '01MANP4QE2CHMG5XW3MJ11081F', 'page': '1'} -> HTTP 200, total=40, is_rental: [('Combination Pliers', False), ('Pliers', False), ('Claw Hammer with Shock Reduction Grip', False), ('Hammer', False), ('Thor Hammer', False), ('Sledgehammer', False), ('Claw Hammer with Fiberglass Handle', False), ('Court Hammer', False), ('Wood Saw', False)]

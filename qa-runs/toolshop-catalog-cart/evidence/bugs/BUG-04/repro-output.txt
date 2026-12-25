@@ -1,0 +1,5 @@
+# BUG-04: ca b7RKwx (with-bugs), PUT → HTTP 500 lúc ghi
+curl -sS -X PUT -H 'Accept: */*' -H 'Content-Type: application/json' -H "Authorization: Bearer $TS_TOKEN" --data-raw '{"": {"\udaf8\udf59\u00a2\u00fbv\u00d5P\ud806\udef1\ud8b5\udd61\ud965\udce8\u00cd": {}}, "\ud9c0\udf27\u00f7j": {"\udb03\udd4d4\ud97e\uddea\udb00\udf0e\u00fe\u0019\u0090\u00bf\u6c77t": 740314, "\udae1\udc9cY$\u009a\ud87f\udf62": [null]}, "\u00cbH\ud8dd\ude49\udbd6\udff1A\u00b4&\u00d1\u00a8\u0010\u0081\udb99\udc79\uda9d\udf23M\u00ed\u00de\ud87f\uddf8\u00fbm5": [{}, 1.7976931348623157e+308, [""]], "\u00e8\u00c2\u00ea\u0099\u00f1u\u00ff\udba2\udcca\u5f5d": {"": true, "(\u256f\u00b0\u25a1\u00b0\uff09\u256f\ufe35 \u253b\u2501\u253b)": ""}, "name": "]\u5002\ud8df\ude03'"'"'\u00bc\udbf5\udd80\u009bM\u009b\u00e5\u00ac"}' http://127.0.0.1:8091/brands/-2.0150191717792055e-47
+lần 1/2: HTTP 500 (giống lúc ghi), 34 byte: '{"message":"Something went wrong"}'
+lần 2/2: HTTP 500 (giống lúc ghi), 34 byte: '{"message":"Something went wrong"}'
+tái hiện 2/2

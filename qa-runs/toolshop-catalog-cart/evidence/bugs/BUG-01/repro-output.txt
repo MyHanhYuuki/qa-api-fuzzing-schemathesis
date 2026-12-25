@@ -1,0 +1,5 @@
+# BUG-01: ca EsoEEj (with-bugs), GET → HTTP 500 lúc ghi
+curl -sS -X GET -H 'Accept: */*' -H "Authorization: Bearer $TS_TOKEN" 'http://127.0.0.1:8091/products?between=&sort=0'
+lần 1/2: HTTP 500 (giống lúc ghi), 34 byte: '{"message":"Something went wrong"}'
+lần 2/2: HTTP 500 (giống lúc ghi), 34 byte: '{"message":"Something went wrong"}'
+tái hiện 2/2

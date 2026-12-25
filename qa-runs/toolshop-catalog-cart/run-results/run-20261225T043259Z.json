@@ -1,0 +1,1370 @@
+{
+ "run_id": "run-20261225T043259Z",
+ "mode": "official",
+ "feature": "toolshop-catalog-cart",
+ "outcome": "failed",
+ "valid": true,
+ "reasons": [
+  "properties/with-bugs: tests/properties/toolshop-catalog-cart/test_pr6_search.py::test_pr6_search_matches_name_words: AssertionError: kết quả không khớp từ khoá 'adju': ['Bolt Cutters', 'Circular Saw', 'Cordless Drill 20V', 'Mini Screwdriver', 'Slip Joint Pliers']",
+  "properties/with-bugs: tests/properties/toolshop-catalog-cart/test_pr7_filters.py::test_pr7a_rental_flag: AssertionError: is_rental=false trả sản phẩm sai hình thức thuê: [('Excavator', 1), ('Bulldozer', 1), ('Crane', 1)]",
+  "properties/with-bugs: tests/properties/toolshop-catalog-cart/test_pr7_filters.py::test_pr7b_brand_and_category_filters: AssertionError: by_brand trả sản phẩm cho thuê (không có ở danh sách mặc định): ['Excavator', 'Bulldozer', 'Crane']"
+ ],
+ "commit": "be2c3d0daf1f585dee49303bb2cb61aeae423194",
+ "code_hash": "7c7c8d8a784ec66c225addcf4ce489905ca2f220e2fb60aac34346be5a6897d9",
+ "parts": [
+  "properties",
+  "fuzz",
+  "negative"
+ ],
+ "versions": [
+  "with-bugs",
+  "sprint5"
+ ],
+ "config": {
+  "with-bugs": {
+   "image": "testsmith/practice-software-testing-sprint5-with-bugs-api@sha256:20f0de5742ad0f27bf414058b040ee56d4c85016858fef01b53c2de88adf55dd",
+   "schemathesis_image": "schemathesis/schemathesis@sha256:99257264f68626e01d55a07478fc8a58f4f6a4a09d1899c1ddc5a98fb3239ba4",
+   "spec_sha256": "4f3e8d5b1d78c1a5bba104c45964afea9e2a40af7f89daf5dd3e6f596dd3f603",
+   "seed": 42,
+   "max_examples": 50,
+   "phases": [
+    "examples",
+    "coverage",
+    "fuzzing",
+    "stateful"
+   ],
+   "operations": [
+    "GET /brands",
+    "POST /brands",
+    "GET /brands/{brandId}",
+    "PUT /brands/{brandId}",
+    "DELETE /brands/{brandId}",
+    "GET /brands/search",
+    "GET /categories/tree",
+    "GET /categories",
+    "POST /categories",
+    "GET /categories/{categoryId}",
+    "PUT /categories/{categoryId}",
+    "DELETE /categories/{categoryId}",
+    "GET /categories/search",
+    "GET /products",
+    "POST /products",
+    "GET /products/{productId}",
+    "PUT /products/{productId}",
+    "DELETE /products/{productId}",
+    "GET /products/{productId}/related",
+    "GET /products/search"
+   ]
+  },
+  "sprint5": {
+   "image": "testsmith/practice-software-testing-sprint5-api@sha256:881cb7ecd76477994728648c0c16f6e9d2beed0f0217734843a32a7bb92553f0",
+   "schemathesis_image": "schemathesis/schemathesis@sha256:99257264f68626e01d55a07478fc8a58f4f6a4a09d1899c1ddc5a98fb3239ba4",
+   "spec_sha256": "a1b79c7e0df4ee64f3ae0fbc76401c1e2071fc5fbaa00bb8b89d482df09e9580",
+   "seed": 42,
+   "max_examples": 50,
+   "phases": [
+    "examples",
+    "coverage",
+    "fuzzing",
+    "stateful"
+   ],
+   "operations": [
+    "GET /brands",
+    "POST /brands",
+    "GET /brands/{brandId}",
+    "PUT /brands/{brandId}",
+    "DELETE /brands/{brandId}",
+    "GET /brands/search",
+    "GET /categories/tree",
+    "GET /categories",
+    "POST /categories",
+    "PUT /categories/{categoryId}",
+    "DELETE /categories/{categoryId}",
+    "GET /categories/search",
+    "GET /products",
+    "POST /products",
+    "GET /products/{productId}",
+    "PUT /products/{productId}",
+    "DELETE /products/{productId}",
+    "GET /products/{productId}/related",
+    "GET /products/search",
+    "POST /carts",
+    "POST /carts/{id}",
+    "GET /carts/{cartId}",
+    "DELETE /carts/{cartId}",
+    "PUT /carts/{cartId}/product/quantity",
+    "DELETE /carts/{cartId}/product/{productId}"
+   ]
+  }
+ },
+ "fuzz": {
+  "with-bugs": {
+   "st_exit": 1,
+   "seconds": 33.2,
+   "seeded_at": "2026-12-25T04:33:13.909466+00:00",
+   "redacted": 54,
+   "role": "triage",
+   "command": "st run /work/sut/downloads/specs/with-bugs.json --url http://web --seed 42 -n 50 --workers 1 --checks all --phases examples,coverage,fuzzing,stateful --include-path-regex ^/(products|brands|categories) --report json,junit,vcr,ndjson --report-dir /work/test-results/fuzz-official/toolshop-catalog-cart/run-20261225T043259Z/with-bugs/st --no-color",
+   "schemathesis_version": "4.36.5",
+   "seed": 42,
+   "running_time": 27.538983500999166,
+   "operations": {
+    "total": 57,
+    "selected": 20,
+    "tested": 20,
+    "errored": 0,
+    "skipped": 0,
+    "skip_reasons": []
+   },
+   "phases": {
+    "examples": "failure",
+    "coverage": "failure",
+    "fuzzing": "failure",
+    "stateful": "failure"
+   },
+   "test_cases": 1241,
+   "auth_lines": 1,
+   "auth": {
+    "reauth_count": 0,
+    "reauth_broke": false
+   },
+   "signatures": [
+    [
+     "ST101",
+     "GET /categories/search"
+    ],
+    [
+     "ST101",
+     "GET /products"
+    ],
+    [
+     "ST101",
+     "GET /products/{productId}/related"
+    ],
+    [
+     "ST101",
+     "PUT /brands/{brandId}"
+    ],
+    [
+     "ST101",
+     "PUT /categories/{categoryId}"
+    ],
+    [
+     "ST101",
+     "PUT /products/{productId}"
+    ],
+    [
+     "ST101",
+     "Stateful tests"
+    ],
+    [
+     "ST103",
+     "GET /categories/search"
+    ],
+    [
+     "ST103",
+     "GET /products"
+    ],
+    [
+     "ST103",
+     "GET /products/{productId}/related"
+    ],
+    [
+     "ST103",
+     "PUT /brands/{brandId}"
+    ],
+    [
+     "ST103",
+     "PUT /categories/{categoryId}"
+    ],
+    [
+     "ST103",
+     "PUT /products/{productId}"
+    ],
+    [
+     "ST103",
+     "Stateful tests"
+    ],
+    [
+     "ST108",
+     "GET /brands"
+    ],
+    [
+     "ST108",
+     "GET /brands/search"
+    ],
+    [
+     "ST108",
+     "GET /brands/{brandId}"
+    ],
+    [
+     "ST108",
+     "GET /products"
+    ],
+    [
+     "ST108",
+     "GET /products/search"
+    ],
+    [
+     "ST108",
+     "POST /brands"
+    ],
+    [
+     "ST108",
+     "POST /categories"
+    ],
+    [
+     "ST201",
+     "GET /brands/search"
+    ],
+    [
+     "ST201",
+     "GET /categories/search"
+    ],
+    [
+     "ST201",
+     "GET /products"
+    ],
+    [
+     "ST201",
+     "GET /products/search"
+    ],
+    [
+     "ST201",
+     "PUT /brands/{brandId}"
+    ],
+    [
+     "ST201",
+     "PUT /categories/{categoryId}"
+    ],
+    [
+     "ST201",
+     "PUT /products/{productId}"
+    ],
+    [
+     "ST202",
+     "DELETE /brands/{brandId}"
+    ],
+    [
+     "ST202",
+     "DELETE /categories/{categoryId}"
+    ],
+    [
+     "ST202",
+     "DELETE /products/{productId}"
+    ],
+    [
+     "ST202",
+     "POST /brands"
+    ],
+    [
+     "ST202",
+     "POST /categories"
+    ],
+    [
+     "ST202",
+     "PUT /brands/{brandId}"
+    ],
+    [
+     "ST202",
+     "PUT /products/{productId}"
+    ],
+    [
+     "ST203",
+     "DELETE /brands/{brandId}"
+    ],
+    [
+     "ST203",
+     "DELETE /products/{productId}"
+    ],
+    [
+     "ST204",
+     "TRACE /categories/tree"
+    ],
+    [
+     "ST204",
+     "TRACE /products/{productId}/related"
+    ],
+    [
+     "ST401",
+     "DELETE /brands/{brandId}"
+    ],
+    [
+     "ST401",
+     "DELETE /products/{productId}"
+    ]
+   ],
+   "survey": {
+    "no_accepted_case": [
+     "POST /products"
+    ],
+    "findings": [
+     [
+      "ST202",
+      "POST /products"
+     ]
+    ],
+    "warnings": []
+   },
+   "not_comparable": [],
+   "accepted": {
+    "POST /brands": 12,
+    "POST /categories": 1,
+    "PUT /brands/{brandId}": 4,
+    "DELETE /brands/{brandId}": 5,
+    "POST /products": 0,
+    "PUT /categories/{categoryId}": 8,
+    "PUT /products/{productId}": 9,
+    "GET /brands/{brandId}": 13,
+    "GET /categories/{categoryId}": 20,
+    "GET /products/{productId}": 12,
+    "GET /products/{productId}/related": 5,
+    "DELETE /categories/{categoryId}": 2,
+    "GET /brands": 4,
+    "GET /brands/search": 13,
+    "GET /categories": 2,
+    "GET /categories/search": 15,
+    "GET /categories/tree": 18,
+    "GET /products": 47,
+    "GET /products/search": 23,
+    "DELETE /products/{productId}": 6
+   },
+   "cases": {
+    "POST /brands": 29,
+    "POST /categories": 8,
+    "PUT /brands/{brandId}": 9,
+    "DELETE /brands/{brandId}": 34,
+    "POST /products": 14,
+    "PUT /categories/{categoryId}": 10,
+    "PUT /products/{productId}": 19,
+    "GET /brands/{brandId}": 16,
+    "GET /categories/{categoryId}": 31,
+    "GET /products/{productId}": 31,
+    "GET /products/{productId}/related": 5,
+    "DELETE /categories/{categoryId}": 34,
+    "GET /brands": 4,
+    "GET /brands/search": 13,
+    "GET /categories": 2,
+    "GET /categories/search": 15,
+    "GET /categories/tree": 18,
+    "GET /products": 47,
+    "GET /products/search": 23,
+    "DELETE /products/{productId}": 47
+   },
+   "case_ids": {
+    "ST101 GET /categories/search": [
+     "UnV2Xw"
+    ],
+    "ST101 GET /products": [
+     "EsoEEj"
+    ],
+    "ST101 GET /products/{productId}/related": [
+     "zsUuZi"
+    ],
+    "ST101 PUT /brands/{brandId}": [
+     "b7RKwx"
+    ],
+    "ST101 PUT /categories/{categoryId}": [
+     "vsKOa8"
+    ],
+    "ST101 PUT /products/{productId}": [
+     "HSlq2n"
+    ],
+    "ST101 Stateful tests": [
+     "lvwqop"
+    ],
+    "ST103 GET /categories/search": [
+     "UnV2Xw"
+    ],
+    "ST103 GET /products": [
+     "EsoEEj"
+    ],
+    "ST103 GET /products/{productId}/related": [
+     "zsUuZi"
+    ],
+    "ST103 PUT /brands/{brandId}": [
+     "b7RKwx"
+    ],
+    "ST103 PUT /categories/{categoryId}": [
+     "vsKOa8"
+    ],
+    "ST103 PUT /products/{productId}": [
+     "HSlq2n"
+    ],
+    "ST103 Stateful tests": [
+     "lvwqop"
+    ],
+    "ST108 GET /brands": [
+     "LxZ2u1"
+    ],
+    "ST108 GET /brands/search": [
+     "FRqqDz"
+    ],
+    "ST108 GET /brands/{brandId}": [
+     "h5ksJn"
+    ],
+    "ST108 GET /products": [
+     "KBHfcD"
+    ],
+    "ST108 GET /products/search": [
+     "Q4r4u8"
+    ],
+    "ST108 POST /brands": [
+     "09VLWO",
+     "Rq7y7A"
+    ],
+    "ST108 POST /categories": [
+     "Kxpavt"
+    ],
+    "ST201 GET /brands/search": [
+     "OTPsNu"
+    ],
+    "ST201 GET /categories/search": [
+     "6vBWbS"
+    ],
+    "ST201 GET /products": [
+     "KBHfcD"
+    ],
+    "ST201 GET /products/search": [
+     "UL8dDM"
+    ],
+    "ST201 PUT /brands/{brandId}": [
+     "0WNNqf"
+    ],
+    "ST201 PUT /categories/{categoryId}": [
+     "nHdRg4"
+    ],
+    "ST201 PUT /products/{productId}": [
+     "TezzMS"
+    ],
+    "ST202 DELETE /brands/{brandId}": [
+     "z9vb3I"
+    ],
+    "ST202 DELETE /categories/{categoryId}": [
+     "Ai0FTh"
+    ],
+    "ST202 DELETE /products/{productId}": [
+     "jDd3f3"
+    ],
+    "ST202 POST /brands": [
+     "4aQmdP"
+    ],
+    "ST202 POST /categories": [
+     "Z61nzP"
+    ],
+    "ST202 POST /products": [
+     "cak8BW"
+    ],
+    "ST202 PUT /brands/{brandId}": [
+     "JKU71P"
+    ],
+    "ST202 PUT /products/{productId}": [
+     "qDr7zp"
+    ],
+    "ST203 DELETE /brands/{brandId}": [
+     "AmIwLm"
+    ],
+    "ST203 DELETE /products/{productId}": [
+     "kujUtk"
+    ],
+    "ST204 GET /categories/tree": [
+     "I3XVa0"
+    ],
+    "ST204 GET /products/{productId}/related": [
+     "IiAAk1"
+    ],
+    "ST401 DELETE /brands/{brandId}": [
+     "5oBOxc"
+    ],
+    "ST401 DELETE /products/{productId}": [
+     "a4JXAz"
+    ]
+   },
+   "untriaged": [],
+   "warnings": {}
+  },
+  "sprint5": {
+   "st_exit": 1,
+   "seconds": 42.8,
+   "seeded_at": "2026-12-25T04:35:31.176910+00:00",
+   "redacted": 240,
+   "role": "reference",
+   "command": "st run /work/sut/downloads/specs/sprint5.json --url http://web --seed 42 -n 50 --workers 1 --checks all --phases examples,coverage,fuzzing,stateful --include-name GET /brands --include-name POST /brands --include-name GET /brands/{brandId} --include-name PUT /brands/{brandId} --include-name DELETE /brands/{brandId} --include-name GET /brands/search --include-name GET /categories/tree --include-name GET /categories --include-name POST /categories --include-name PUT /categories/{categoryId} --include-name DELETE /categories/{categoryId} --include-name GET /categories/search --include-name GET /products --include-name POST /products --include-name GET /products/{productId} --include-name PUT /products/{productId} --include-name DELETE /products/{productId} --include-name GET /products/{productId}/related --include-name GET /products/search --include-name POST /carts --include-name POST /carts/{id} --include-name GET /carts/{cartId} --include-name DELETE /carts/{cartId} --include-name PUT /carts/{cartId}/product/quantity --include-name DELETE /carts/{cartId}/product/{productId} --report json,junit,vcr,ndjson --report-dir /work/test-results/fuzz-official/toolshop-catalog-cart/run-20261225T043259Z/sprint5/st --no-color",
+   "schemathesis_version": "4.36.5",
+   "seed": 42,
+   "running_time": 36.4925802430007,
+   "operations": {
+    "total": 88,
+    "selected": 25,
+    "tested": 25,
+    "errored": 0,
+    "skipped": 0,
+    "skip_reasons": []
+   },
+   "phases": {
+    "examples": "failure",
+    "coverage": "failure",
+    "fuzzing": "failure",
+    "stateful": "failure"
+   },
+   "test_cases": 1425,
+   "auth_lines": 1,
+   "auth": {
+    "reauth_count": 0,
+    "reauth_broke": false
+   },
+   "signatures": [
+    [
+     "ST101",
+     "GET /categories/search"
+    ],
+    [
+     "ST101",
+     "GET /products"
+    ],
+    [
+     "ST101",
+     "GET /products/{productId}/related"
+    ],
+    [
+     "ST101",
+     "POST /brands"
+    ],
+    [
+     "ST101",
+     "POST /categories"
+    ],
+    [
+     "ST101",
+     "POST /products"
+    ],
+    [
+     "ST101",
+     "PUT /products/{productId}"
+    ],
+    [
+     "ST103",
+     "GET /categories/search"
+    ],
+    [
+     "ST103",
+     "GET /products"
+    ],
+    [
+     "ST103",
+     "GET /products/{productId}/related"
+    ],
+    [
+     "ST103",
+     "POST /brands"
+    ],
+    [
+     "ST103",
+     "POST /categories"
+    ],
+    [
+     "ST103",
+     "POST /products"
+    ],
+    [
+     "ST103",
+     "PUT /products/{productId}"
+    ],
+    [
+     "ST108",
+     "GET /products"
+    ],
+    [
+     "ST108",
+     "GET /products/search"
+    ],
+    [
+     "ST108",
+     "GET /products/{productId}"
+    ],
+    [
+     "ST108",
+     "POST /brands"
+    ],
+    [
+     "ST108",
+     "POST /categories"
+    ],
+    [
+     "ST108",
+     "Stateful tests"
+    ],
+    [
+     "ST201",
+     "GET /brands/search"
+    ],
+    [
+     "ST201",
+     "GET /categories/search"
+    ],
+    [
+     "ST201",
+     "GET /products"
+    ],
+    [
+     "ST201",
+     "GET /products/search"
+    ],
+    [
+     "ST202",
+     "POST /brands"
+    ],
+    [
+     "ST202",
+     "POST /categories"
+    ],
+    [
+     "ST202",
+     "POST /products"
+    ],
+    [
+     "ST202",
+     "PUT /brands/{brandId}"
+    ],
+    [
+     "ST202",
+     "PUT /categories/{categoryId}"
+    ],
+    [
+     "ST202",
+     "PUT /products/{productId}"
+    ],
+    [
+     "ST204",
+     "TRACE /brands/{brandId}"
+    ],
+    [
+     "ST204",
+     "TRACE /carts"
+    ],
+    [
+     "ST204",
+     "TRACE /carts/{cartId}"
+    ],
+    [
+     "ST204",
+     "TRACE /carts/{cartId}/product/quantity"
+    ],
+    [
+     "ST204",
+     "TRACE /carts/{cartId}/product/{productId}"
+    ],
+    [
+     "ST204",
+     "TRACE /carts/{id}"
+    ],
+    [
+     "ST204",
+     "TRACE /categories/tree"
+    ],
+    [
+     "ST204",
+     "TRACE /categories/{categoryId}"
+    ]
+   ],
+   "survey": {
+    "no_accepted_case": [
+     "POST /carts/{id}",
+     "PUT /carts/{cartId}/product/quantity",
+     "DELETE /carts/{cartId}/product/{productId}"
+    ],
+    "findings": [],
+    "warnings": [
+     "cảnh báo missing_test_data: POST /carts/{id} (FG-06)",
+     "cảnh báo missing_test_data: PUT /carts/{cartId}/product/quantity (FG-06)"
+    ]
+   },
+   "not_comparable": [
+    "PUT /brands/{brandId}",
+    "DELETE /brands/{brandId}",
+    "PUT /categories/{categoryId}",
+    "DELETE /categories/{categoryId}",
+    "POST /products",
+    "PUT /products/{productId}",
+    "DELETE /products/{productId}",
+    "GET /products/{productId}/related"
+   ],
+   "accepted": {
+    "POST /brands": 4,
+    "POST /categories": 1,
+    "PUT /brands/{brandId}": 0,
+    "POST /carts/{id}": 0,
+    "POST /products": 0,
+    "PUT /carts/{cartId}/product/quantity": 0,
+    "PUT /categories/{categoryId}": 0,
+    "PUT /products/{productId}": 0,
+    "POST /carts": 2,
+    "GET /brands": 2,
+    "GET /brands/search": 10,
+    "GET /categories": 2,
+    "GET /categories/search": 15,
+    "GET /categories/tree": 18,
+    "GET /products": 25,
+    "GET /products/search": 13,
+    "DELETE /brands/{brandId}": 0,
+    "GET /brands/{brandId}": 19,
+    "GET /carts/{cartId}": 2,
+    "GET /products/{productId}": 8,
+    "DELETE /carts/{cartId}": 2,
+    "DELETE /carts/{cartId}/product/{productId}": 0,
+    "DELETE /categories/{categoryId}": 0,
+    "DELETE /products/{productId}": 0
+   },
+   "cases": {
+    "POST /brands": 13,
+    "POST /categories": 10,
+    "PUT /brands/{brandId}": 36,
+    "POST /carts/{id}": 13,
+    "POST /products": 23,
+    "PUT /carts/{cartId}/product/quantity": 16,
+    "PUT /categories/{categoryId}": 45,
+    "PUT /products/{productId}": 57,
+    "POST /carts": 2,
+    "GET /brands": 2,
+    "GET /brands/search": 10,
+    "GET /categories": 2,
+    "GET /categories/search": 15,
+    "GET /categories/tree": 18,
+    "GET /products": 25,
+    "GET /products/search": 13,
+    "DELETE /brands/{brandId}": 19,
+    "GET /brands/{brandId}": 35,
+    "GET /carts/{cartId}": 33,
+    "GET /products/{productId}": 12,
+    "DELETE /carts/{cartId}": 32,
+    "DELETE /carts/{cartId}/product/{productId}": 31,
+    "DELETE /categories/{categoryId}": 16,
+    "DELETE /products/{productId}": 17
+   },
+   "case_ids": {
+    "ST101 GET /categories/search": [
+     "OK6Nrs"
+    ],
+    "ST101 GET /products": [
+     "FZVx7A"
+    ],
+    "ST101 GET /products/{productId}/related": [
+     "dfScSn"
+    ],
+    "ST101 POST /brands": [
+     "wWQbwa"
+    ],
+    "ST101 POST /categories": [
+     "3BBmP5"
+    ],
+    "ST101 POST /products": [
+     "zBApVO"
+    ],
+    "ST101 PUT /products/{productId}": [
+     "rFzMYL"
+    ],
+    "ST103 GET /categories/search": [
+     "OK6Nrs"
+    ],
+    "ST103 GET /products": [
+     "FZVx7A"
+    ],
+    "ST103 GET /products/{productId}/related": [
+     "dfScSn"
+    ],
+    "ST103 POST /brands": [
+     "wWQbwa"
+    ],
+    "ST103 POST /categories": [
+     "3BBmP5"
+    ],
+    "ST103 POST /products": [
+     "zBApVO"
+    ],
+    "ST103 PUT /products/{productId}": [
+     "rFzMYL"
+    ],
+    "ST108 GET /products": [
+     "7C3K12",
+     "sbFye1"
+    ],
+    "ST108 GET /products/search": [
+     "c1drGh"
+    ],
+    "ST108 GET /products/{productId}": [
+     "tetewx"
+    ],
+    "ST108 POST /brands": [
+     "DNdvz3"
+    ],
+    "ST108 POST /categories": [
+     "OXRzUw"
+    ],
+    "ST108 Stateful tests": [
+     "3pDZoo"
+    ],
+    "ST201 GET /brands/search": [
+     "Ph1KoH"
+    ],
+    "ST201 GET /categories/search": [
+     "Xbis4z"
+    ],
+    "ST201 GET /products": [
+     "mORpHB"
+    ],
+    "ST201 GET /products/search": [
+     "3STyUc"
+    ],
+    "ST202 POST /brands": [
+     "M9dkv3"
+    ],
+    "ST202 POST /categories": [
+     "cG2WOA"
+    ],
+    "ST202 POST /products": [
+     "ZNYyfF"
+    ],
+    "ST202 PUT /brands/{brandId}": [
+     "XLMlEB"
+    ],
+    "ST202 PUT /categories/{categoryId}": [
+     "mkVf5K"
+    ],
+    "ST202 PUT /products/{productId}": [
+     "HEqx8y"
+    ],
+    "ST204 DELETE /carts/{cartId}/product/{productId}": [
+     "nGrJjw"
+    ],
+    "ST204 GET /carts/{cartId}": [
+     "3GHVDO"
+    ],
+    "ST204 GET /categories/tree": [
+     "wDCJgc"
+    ],
+    "ST204 POST /carts": [
+     "7IMl7z"
+    ],
+    "ST204 POST /carts/{id}": [
+     "xWXRLt"
+    ],
+    "ST204 PUT /brands/{brandId}": [
+     "kPHW7f"
+    ],
+    "ST204 PUT /carts/{cartId}/product/quantity": [
+     "5q7wWM"
+    ],
+    "ST204 PUT /categories/{categoryId}": [
+     "u4maE8"
+    ]
+   },
+   "untriaged": [],
+   "warnings": {
+    "missing_test_data": [
+     "DELETE /brands/{brandId}",
+     "DELETE /categories/{categoryId}",
+     "DELETE /products/{productId}",
+     "POST /carts/{id}",
+     "PUT /brands/{brandId}",
+     "PUT /carts/{cartId}/product/quantity",
+     "PUT /categories/{categoryId}"
+    ]
+   }
+  }
+ },
+ "tests": [
+  {
+   "part": "properties",
+   "version": "with-bugs",
+   "nodeid": "tests/properties/toolshop-catalog-cart/test_pr1_price_range.py::test_pr1_prices_inside_range",
+   "tc": [
+    "TC-002"
+   ],
+   "outcome": "passed",
+   "where": null,
+   "exc": null,
+   "crash": null,
+   "properties": {}
+  },
+  {
+   "part": "properties",
+   "version": "with-bugs",
+   "nodeid": "tests/properties/toolshop-catalog-cart/test_pr1_price_range.py::test_pr1_range_has_products",
+   "tc": [
+    "TC-002"
+   ],
+   "outcome": "passed",
+   "where": null,
+   "exc": null,
+   "crash": null,
+   "properties": {}
+  },
+  {
+   "part": "properties",
+   "version": "with-bugs",
+   "nodeid": "tests/properties/toolshop-catalog-cart/test_pr2_sort.py::test_pr2_price_ascending_across_pages",
+   "tc": [
+    "TC-001"
+   ],
+   "outcome": "passed",
+   "where": null,
+   "exc": null,
+   "crash": null,
+   "properties": {}
+  },
+  {
+   "part": "properties",
+   "version": "with-bugs",
+   "nodeid": "tests/properties/toolshop-catalog-cart/test_pr2_sort.py::test_pr2_sorted_list_spans_pages",
+   "tc": [
+    "TC-001"
+   ],
+   "outcome": "passed",
+   "where": null,
+   "exc": null,
+   "crash": null,
+   "properties": {}
+  },
+  {
+   "part": "properties",
+   "version": "with-bugs",
+   "nodeid": "tests/properties/toolshop-catalog-cart/test_pr3_pagination.py::test_pr3_pages_partition_the_listing",
+   "tc": [
+    "TC-010"
+   ],
+   "outcome": "passed",
+   "where": null,
+   "exc": null,
+   "crash": null,
+   "properties": {}
+  },
+  {
+   "part": "properties",
+   "version": "with-bugs",
+   "nodeid": "tests/properties/toolshop-catalog-cart/test_pr3_pagination.py::test_pr3_listing_spans_pages",
+   "tc": [
+    "TC-010"
+   ],
+   "outcome": "passed",
+   "where": null,
+   "exc": null,
+   "crash": null,
+   "properties": {}
+  },
+  {
+   "part": "properties",
+   "version": "with-bugs",
+   "nodeid": "tests/properties/toolshop-catalog-cart/test_pr6_search.py::test_pr6_search_matches_name_words",
+   "tc": [
+    "TC-011"
+   ],
+   "outcome": "failed",
+   "where": "tests/properties/toolshop-catalog-cart/test_pr6_search.py:45",
+   "exc": "AssertionError",
+   "crash": "AssertionError: kết quả không khớp từ khoá 'adju': ['Bolt Cutters', 'Circular Saw', 'Cordless Drill 20V', 'Mini Screwdriver', 'Slip Joint Pliers']",
+   "properties": {}
+  },
+  {
+   "part": "properties",
+   "version": "with-bugs",
+   "nodeid": "tests/properties/toolshop-catalog-cart/test_pr6_search.py::test_pr6_catalogue_has_keywords",
+   "tc": [
+    "TC-011"
+   ],
+   "outcome": "passed",
+   "where": null,
+   "exc": null,
+   "crash": null,
+   "properties": {}
+  },
+  {
+   "part": "properties",
+   "version": "with-bugs",
+   "nodeid": "tests/properties/toolshop-catalog-cart/test_pr7_filters.py::test_pr7a_rental_flag",
+   "tc": [
+    "TC-012"
+   ],
+   "outcome": "failed",
+   "where": "tests/properties/toolshop-catalog-cart/test_pr7_filters.py:36",
+   "exc": "AssertionError",
+   "crash": "AssertionError: is_rental=false trả sản phẩm sai hình thức thuê: [('Excavator', 1), ('Bulldozer', 1), ('Crane', 1)]",
+   "properties": {}
+  },
+  {
+   "part": "properties",
+   "version": "with-bugs",
+   "nodeid": "tests/properties/toolshop-catalog-cart/test_pr7_filters.py::test_pr7a_both_flags_have_products",
+   "tc": [
+    "TC-012"
+   ],
+   "outcome": "passed",
+   "where": null,
+   "exc": null,
+   "crash": null,
+   "properties": {}
+  },
+  {
+   "part": "properties",
+   "version": "with-bugs",
+   "nodeid": "tests/properties/toolshop-catalog-cart/test_pr7_filters.py::test_pr7b_brand_and_category_filters",
+   "tc": [
+    "TC-013"
+   ],
+   "outcome": "failed",
+   "where": "tests/properties/toolshop-catalog-cart/test_pr7_filters.py:60",
+   "exc": "AssertionError",
+   "crash": "AssertionError: by_brand trả sản phẩm cho thuê (không có ở danh sách mặc định): ['Excavator', 'Bulldozer', 'Crane']",
+   "properties": {}
+  },
+  {
+   "part": "properties",
+   "version": "with-bugs",
+   "nodeid": "tests/properties/toolshop-catalog-cart/test_pr7_filters.py::test_pr7b_filters_have_products",
+   "tc": [
+    "TC-013"
+   ],
+   "outcome": "passed",
+   "where": null,
+   "exc": null,
+   "crash": null,
+   "properties": {}
+  },
+  {
+   "part": "fuzz",
+   "version": "with-bugs",
+   "nodeid": "schemathesis::with-bugs",
+   "tc": [
+    "TC-004"
+   ],
+   "outcome": "passed"
+  },
+  {
+   "part": "negative",
+   "version": "with-bugs",
+   "nodeid": "tests/negative-controls/toolshop-catalog-cart/test_nc.py::test_nc1_fake_required_field",
+   "tc": [
+    "TC-006"
+   ],
+   "outcome": "passed",
+   "where": null,
+   "exc": null,
+   "crash": null,
+   "properties": {
+    "negative_control": [
+     {
+      "case": "NC-1",
+      "added": [
+       [
+        "ST108",
+        "GET /products/{productId}"
+       ]
+      ],
+      "expected": [
+       [
+        "ST108",
+        "GET /products/{productId}"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "part": "negative",
+   "version": "with-bugs",
+   "nodeid": "tests/negative-controls/toolshop-catalog-cart/test_nc.py::test_nc2_mutation_proxy",
+   "tc": [
+    "TC-007"
+   ],
+   "outcome": "passed",
+   "where": null,
+   "exc": null,
+   "crash": null,
+   "properties": {
+    "negative_control": [
+     {
+      "case": "NC-2",
+      "added": [
+       [
+        "ST101",
+        "GET /brands/{brandId}"
+       ]
+      ],
+      "expected": [
+       [
+        "ST101",
+        "GET /brands/{brandId}"
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "part": "negative",
+   "version": "with-bugs",
+   "nodeid": "tests/negative-controls/toolshop-catalog-cart/test_nc.py::test_nc3_reversed_sort_oracle",
+   "tc": [
+    "TC-008"
+   ],
+   "outcome": "passed",
+   "where": null,
+   "exc": null,
+   "crash": null,
+   "properties": {
+    "negative_control": [
+     {
+      "case": "NC-3",
+      "failed": [
+       "tests/properties/toolshop-catalog-cart/test_pr2_sort.py::test_pr2_price_ascending_across_pages"
+      ],
+      "shrunk": "Failing test case: test_pr2_price_ascending_across_pages(\n    api=<httpx.Client object at 0x0000020B78A79850>,\n    brands=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10],\n    brand=None,\n    page=1,\n)\npage=1 brand=None prices=[4.92, 9.17, 11.14, 11.48, 12.01, 12.18, 12.58, 13.41, 13.96] last_page=3"
+     }
+    ]
+   }
+  },
+  {
+   "part": "properties",
+   "version": "sprint5",
+   "nodeid": "tests/properties/toolshop-catalog-cart/test_pr1_price_range.py::test_pr1_prices_inside_range",
+   "tc": [
+    "TC-002"
+   ],
+   "outcome": "passed",
+   "where": null,
+   "exc": null,
+   "crash": null,
+   "properties": {}
+  },
+  {
+   "part": "properties",
+   "version": "sprint5",
+   "nodeid": "tests/properties/toolshop-catalog-cart/test_pr1_price_range.py::test_pr1_range_has_products",
+   "tc": [
+    "TC-002"
+   ],
+   "outcome": "passed",
+   "where": null,
+   "exc": null,
+   "crash": null,
+   "properties": {}
+  },
+  {
+   "part": "properties",
+   "version": "sprint5",
+   "nodeid": "tests/properties/toolshop-catalog-cart/test_pr2_sort.py::test_pr2_price_ascending_across_pages",
+   "tc": [
+    "TC-001"
+   ],
+   "outcome": "passed",
+   "where": null,
+   "exc": null,
+   "crash": null,
+   "properties": {}
+  },
+  {
+   "part": "properties",
+   "version": "sprint5",
+   "nodeid": "tests/properties/toolshop-catalog-cart/test_pr2_sort.py::test_pr2_sorted_list_spans_pages",
+   "tc": [
+    "TC-001"
+   ],
+   "outcome": "passed",
+   "where": null,
+   "exc": null,
+   "crash": null,
+   "properties": {}
+  },
+  {
+   "part": "properties",
+   "version": "sprint5",
+   "nodeid": "tests/properties/toolshop-catalog-cart/test_pr3_pagination.py::test_pr3_pages_partition_the_listing",
+   "tc": [
+    "TC-010"
+   ],
+   "outcome": "passed",
+   "where": null,
+   "exc": null,
+   "crash": null,
+   "properties": {}
+  },
+  {
+   "part": "properties",
+   "version": "sprint5",
+   "nodeid": "tests/properties/toolshop-catalog-cart/test_pr3_pagination.py::test_pr3_listing_spans_pages",
+   "tc": [
+    "TC-010"
+   ],
+   "outcome": "passed",
+   "where": null,
+   "exc": null,
+   "crash": null,
+   "properties": {}
+  },
+  {
+   "part": "properties",
+   "version": "sprint5",
+   "nodeid": "tests/properties/toolshop-catalog-cart/test_pr5_cart.py::test_pr5_cart_state_machine::runTest",
+   "tc": [
+    "TC-003"
+   ],
+   "outcome": "passed",
+   "where": null,
+   "exc": null,
+   "crash": null,
+   "properties": {}
+  },
+  {
+   "part": "properties",
+   "version": "sprint5",
+   "nodeid": "tests/properties/toolshop-catalog-cart/test_pr6_search.py::test_pr6_search_matches_name_words",
+   "tc": [
+    "TC-011"
+   ],
+   "outcome": "passed",
+   "where": null,
+   "exc": null,
+   "crash": null,
+   "properties": {}
+  },
+  {
+   "part": "properties",
+   "version": "sprint5",
+   "nodeid": "tests/properties/toolshop-catalog-cart/test_pr6_search.py::test_pr6_catalogue_has_keywords",
+   "tc": [
+    "TC-011"
+   ],
+   "outcome": "passed",
+   "where": null,
+   "exc": null,
+   "crash": null,
+   "properties": {}
+  },
+  {
+   "part": "properties",
+   "version": "sprint5",
+   "nodeid": "tests/properties/toolshop-catalog-cart/test_pr7_filters.py::test_pr7a_rental_flag",
+   "tc": [
+    "TC-012"
+   ],
+   "outcome": "passed",
+   "where": null,
+   "exc": null,
+   "crash": null,
+   "properties": {}
+  },
+  {
+   "part": "properties",
+   "version": "sprint5",
+   "nodeid": "tests/properties/toolshop-catalog-cart/test_pr7_filters.py::test_pr7a_both_flags_have_products",
+   "tc": [
+    "TC-012"
+   ],
+   "outcome": "passed",
+   "where": null,
+   "exc": null,
+   "crash": null,
+   "properties": {}
+  },
+  {
+   "part": "properties",
+   "version": "sprint5",
+   "nodeid": "tests/properties/toolshop-catalog-cart/test_pr7_filters.py::test_pr7b_brand_and_category_filters",
+   "tc": [
+    "TC-013"
+   ],
+   "outcome": "passed",
+   "where": null,
+   "exc": null,
+   "crash": null,
+   "properties": {}
+  },
+  {
+   "part": "properties",
+   "version": "sprint5",
+   "nodeid": "tests/properties/toolshop-catalog-cart/test_pr7_filters.py::test_pr7b_filters_have_products",
+   "tc": [
+    "TC-013"
+   ],
+   "outcome": "passed",
+   "where": null,
+   "exc": null,
+   "crash": null,
+   "properties": {}
+  },
+  {
+   "part": "fuzz",
+   "version": "sprint5",
+   "nodeid": "schemathesis::sprint5",
+   "tc": [
+    "TC-005"
+   ],
+   "outcome": "passed"
+  },
+  {
+   "part": "negative",
+   "version": "sprint5",
+   "nodeid": "tests/negative-controls/toolshop-catalog-cart/test_nc.py::test_nc4_wrong_cart_model",
+   "tc": [
+    "TC-009"
+   ],
+   "outcome": "passed",
+   "where": null,
+   "exc": null,
+   "crash": null,
+   "properties": {
+    "negative_control": [
+     {
+      "case": "NC-4",
+      "failed": [
+       "tests/properties/toolshop-catalog-cart/test_pr5_cart.py::test_pr5_cart_state_machine::runTest"
+      ],
+      "shrunk": "Failing test case: <state machine>\nstate = CartMachine()\nstate.new_cart()\nstate.matches_model()\napi={} model={}\nstate.add(idx=0, qty=1)\nstate.matches_model()\napi={'01MANQRPKEHWQDMZ325ZTVBZNT': 1} model={'01MANQRPKEHWQDMZ325ZTVBZNT': 1}\nstate.add(idx=0, qty=1)\nstate.matches_model()\napi={'01MANQRPKEHWQDMZ325ZTVBZNT': 2} model={'01MANQRPKEHWQDMZ325ZTVBZNT': 1}\nstate.teardown()"
+     }
+    ]
+   }
+  }
+ ],
+ "buckets": {
+  "properties/with-bugs": {
+   "run_error": [],
+   "invalid_env": [],
+   "failed": [
+    "tests/properties/toolshop-catalog-cart/test_pr6_search.py::test_pr6_search_matches_name_words: AssertionError: kết quả không khớp từ khoá 'adju': ['Bolt Cutters', 'Circular Saw', 'Cordless Drill 20V', 'Mini Screwdriver', 'Slip Joint Pliers']",
+    "tests/properties/toolshop-catalog-cart/test_pr7_filters.py::test_pr7a_rental_flag: AssertionError: is_rental=false trả sản phẩm sai hình thức thuê: [('Excavator', 1), ('Bulldozer', 1), ('Crane', 1)]",
+    "tests/properties/toolshop-catalog-cart/test_pr7_filters.py::test_pr7b_brand_and_category_filters: AssertionError: by_brand trả sản phẩm cho thuê (không có ở danh sách mặc định): ['Excavator', 'Bulldozer', 'Crane']"
+   ],
+   "incomplete": []
+  },
+  "fuzz/with-bugs": {
+   "run_error": [],
+   "invalid_env": [],
+   "failed": [],
+   "incomplete": []
+  },
+  "negative/with-bugs": {
+   "run_error": [],
+   "invalid_env": [],
+   "failed": [],
+   "incomplete": []
+  },
+  "properties/sprint5": {
+   "run_error": [],
+   "invalid_env": [],
+   "failed": [],
+   "incomplete": []
+  },
+  "fuzz/sprint5": {
+   "run_error": [],
+   "invalid_env": [],
+   "failed": [],
+   "incomplete": []
+  },
+  "negative/sprint5": {
+   "run_error": [],
+   "invalid_env": [],
+   "failed": [],
+   "incomplete": []
+  }
+ }
+}

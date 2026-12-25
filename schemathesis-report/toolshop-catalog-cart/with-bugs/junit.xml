@@ -1,0 +1,783 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites errors="0" failures="18" skipped="0" tests="21" time="26.683379">
+  <testsuite name="schemathesis" hostname="458f4a0adf13" errors="0" failures="18" skipped="0" tests="21" time="26.683379">
+    <testcase name="POST /brands" time="0.693031">
+      <failure type="failure" message="ST108">1. Test Case ID: 09VLWO
+
+- ST108 Response violates schema
+
+    {"slug":["A brand already exists with this slug."]} is valid under more than one of the schemas listed in the 'oneOf' keyword
+
+    Validated against the response schema for status code 409.
+
+    Schema:
+
+        {
+            "oneOf": [
+                {
+                    "description": "Field-level conflict from the unique: validator r...
+                    "type": "object",
+                    "example": {
+                        "slug": [
+                            "A brand already exists with this slug."
+                        ]
+                    },
+                    "additionalProperties": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                },
+                {
+                    "description": "Generic conflict from the global Handler (race / ...
+            // Output truncated...
+        }
+
+    Value:
+
+        {
+            "slug": [
+                "A brand already exists with this slug."
+            ]
+        }
+
+[409] Conflict:
+
+    `{"slug":["A brand already exists with this slug."]}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"name": "new brand", "slug": "new-brand"}' http://web/brands</failure>
+      <failure type="failure" message="ST108, ST202">1. Test Case ID: 4aQmdP
+
+- ST202 Schema-valid request rejected
+
+    Valid data should have been accepted
+    Expected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx
+
+[422] Unprocessable Content:
+
+    `{"name":["The name field is required."],"slug":["The slug field is required."]}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{}' http://web/brands
+
+2. Test Case ID: Rq7y7A
+
+- ST108 Response violates schema (2 violations)
+
+    0 is not of type "string"
+
+    Validated against the response schema for status code 201.
+
+    Schema at /properties/name:
+
+        {
+            "type": "string",
+            "example": "new brand"
+        }
+
+    Value:
+
+        0
+
+    0 is not of type "string"
+
+    Validated against the response schema for status code 201.
+
+    Schema at /properties/slug:
+
+        {
+            "type": "string",
+            "example": "new-brand"
+        }
+
+    Value:
+
+        0
+
+[201] Created:
+
+    `{"name":0,"slug":0,"id":22}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"name": "0", "slug": "0000000000000000000000000000000000000000000"}' http://web/brands</failure>
+    </testcase>
+    <testcase name="POST /categories" time="0.238794">
+      <failure type="failure" message="ST108">1. Test Case ID: Kxpavt
+
+- ST108 Response violates schema
+
+    {"slug":["A category already exists with this slug."]} is valid under more than one of the schemas listed in the 'oneOf' keyword
+
+    Validated against the response schema for status code 409.
+
+    Schema:
+
+        {
+            "oneOf": [
+                {
+                    "description": "Field-level conflict from the unique: validator r...
+                    "type": "object",
+                    "example": {
+                        "slug": [
+                            "A brand already exists with this slug."
+                        ]
+                    },
+                    "additionalProperties": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                },
+                {
+                    "description": "Generic conflict from the global Handler (race / ...
+            // Output truncated...
+        }
+
+    Value:
+
+        {
+            "slug": [
+                "A category already exists with this slug."
+            ]
+        }
+
+[409] Conflict:
+
+    `{"slug":["A category already exists with this slug."]}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"name": "new category", "slug": "new-category", "parent_id": null}' http://web/categories</failure>
+      <failure type="failure" message="ST202">1. Test Case ID: Z61nzP
+
+- ST202 Schema-valid request rejected
+
+    Valid data should have been accepted
+    Expected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx
+
+[422] Unprocessable Content:
+
+    `{"name":["The name field is required."],"slug":["The slug field is required."]}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{}' http://web/categories</failure>
+    </testcase>
+    <testcase name="PUT /brands/{brandId}" time="0.870723">
+      <failure type="failure" message="ST201">1. Test Case ID: 0WNNqf
+
+- ST201 Schema-violating request accepted
+
+    Invalid data should have been rejected
+    Expected: 400, 401, 403, 404, 405, 406, 409, 415, 422, 428, 429, 5xx
+    Invalid component: Missing request body
+
+[200] OK:
+
+    `{"success":true}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Authorization: [Filtered]' http://web/brands/1</failure>
+      <failure type="failure" message="ST101, ST103, ST202">1. Test Case ID: JKU71P
+
+- ST202 Schema-valid request rejected
+
+    Valid data should have been accepted
+    Expected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx
+    Hint: The request body contains 5 additional properties not defined in the schema (``, `oáÔ󣰕`, `¶_` and 2 more). The server appears to reject properties the schema allows. Declare `additionalProperties: false` if extras are not accepted, or make the server ignore unknown fields.
+
+[422] Unprocessable Content:
+
+    `{"name":["The name field must be a string."]}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"\u0081": [true, 9.421899965832329e-260], "\u00b6_": null, "\ud939\uddbf\u00b2\\": [null, 3.0963509936090944e+16, -642536369273061928599552], "\u00ce": null, "\u0095o\u00e1\u00d4\udb4f\udc15": [{}, [-7.0382876523544616e+16, 6323821, ""], 127792], "name": "", "slug": "screwdriver"}' http://web/brands/1
+
+2. Test Case ID: b7RKwx
+
+- ST101 Server error
+
+- ST103 Undocumented status code
+
+    Received: 500
+    Documented: 200, 404, 405, 409, 422
+
+[500] Internal Server Error:
+
+    `{"message":"Something went wrong"}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"": {"\udaf8\udf59\u00a2\u00fbv\u00d5P\ud806\udef1\ud8b5\udd61\ud965\udce8\u00cd": {}}, "\ud9c0\udf27\u00f7j": {"\udb03\udd4d4\ud97e\uddea\udb00\udf0e\u00fe\u0019\u0090\u00bf\u6c77t": 740314, "\udae1\udc9cY$\u009a\ud87f\udf62": [null]}, "\u00cbH\ud8dd\ude49\udbd6\udff1A\u00b4&amp;\u00d1\u00a8\u0010\u0081\udb99\udc79\uda9d\udf23M\u00ed\u00de\ud87f\uddf8\u00fbm5": [{}, 1.7976931348623157e+308, [""]], "\u00e8\u00c2\u00ea\u0099\u00f1u\u00ff\udba2\udcca\u5f5d": {"": true, "(\u256f\u00b0\u25a1\u00b0\uff09\u256f\ufe35 \u253b\u2501\u253b)": ""}, "name": "]\u5002\ud8df\ude03'"'"'\u00bc\udbf5\udd80\u009bM\u009b\u00e5\u00ac"}' http://web/brands/-2.0150191717792055e-47</failure>
+    </testcase>
+    <testcase name="GET /brands" time="0.119828">
+      <failure type="failure" message="ST108">1. Test Case ID: LxZ2u1
+
+- ST108 Response violates schema (2 violations)
+
+    0 is not of type "string"
+
+    Validated against the response schema for status code 200.
+
+    Schema at /components/schemas/BrandResponse/properties/name:
+
+        {
+            "type": "string",
+            "example": "new brand"
+        }
+
+    Value:
+
+        0
+
+    0 is not of type "string"
+
+    Validated against the response schema for status code 200.
+
+    Schema at /components/schemas/BrandResponse/properties/slug:
+
+        {
+            "type": "string",
+            "example": "new-brand"
+        }
+
+    Value:
+
+        0
+
+[200] OK:
+
+    `[{"id":1,"name":"Ð","slug":"brand-name-1"},{"id":2,"name":"Brand name 2","slug":"brand-name-2"},{"id":3,"name":"Brand name 3","slug":"brand-name-3"},{"id":4,"name":"Brand name 4","slug":"brand-name-4"},{"id":5,"name":"Brand name 5","slug":"brand-name-5"},{"id":6,"name":"Brand name 6","slug":"brand-name-6"},{"id":7,"name":"Brand name 7","slug":"brand-name-7"},{"id":8,"name":"Brand name 8","slug":"brand-name-8"},{"id":9,"name":"Brand name 9","slug":"brand-name-9"},{"id":10,"name":"Brand name 10","slug":"brand // Output truncated...`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' http://web/brands</failure>
+    </testcase>
+    <testcase name="GET /brands/search" time="0.894873">
+      <failure type="failure" message="ST201">1. Test Case ID: OTPsNu
+
+- ST201 Schema-violating request accepted
+
+    Invalid data should have been rejected
+    Expected: 400, 401, 403, 404, 405, 406, 409, 415, 422, 428, 429, 5xx
+    Invalid component: Missing `q` at query
+
+[200] OK:
+
+    `[{"id":1,"name":"Brand name 1","slug":"brand-name-1"},{"id":2,"name":"Brand name 2","slug":"brand-name-2"},{"id":3,"name":"Brand name 3","slug":"brand-name-3"},{"id":4,"name":"Brand name 4","slug":"brand-name-4"},{"id":5,"name":"Brand name 5","slug":"brand-name-5"},{"id":6,"name":"Brand name 6","slug":"brand-name-6"},{"id":7,"name":"Brand name 7","slug":"brand-name-7"},{"id":8,"name":"Brand name 8","slug":"brand-name-8"},{"id":9,"name":"Brand name 9","slug":"brand-name-9"},{"id":10,"name":"Brand name 10","s // Output truncated...`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' http://web/brands/search</failure>
+      <failure type="failure" message="ST108">1. Test Case ID: FRqqDz
+
+- ST108 Response violates schema (2 violations)
+
+    0 is not of type "string"
+
+    Validated against the response schema for status code 200.
+
+    Schema at /components/schemas/BrandResponse/properties/name:
+
+        {
+            "type": "string",
+            "example": "new brand"
+        }
+
+    Value:
+
+        0
+
+    0 is not of type "string"
+
+    Validated against the response schema for status code 200.
+
+    Schema at /components/schemas/BrandResponse/properties/slug:
+
+        {
+            "type": "string",
+            "example": "new-brand"
+        }
+
+    Value:
+
+        0
+
+[200] OK:
+
+    `[{"id":1,"name":"Ð","slug":"brand-name-1"},{"id":2,"name":"Brand name 2","slug":"brand-name-2"},{"id":3,"name":"Brand name 3","slug":"brand-name-3"},{"id":4,"name":"Brand name 4","slug":"brand-name-4"},{"id":5,"name":"Brand name 5","slug":"brand-name-5"},{"id":6,"name":"Brand name 6","slug":"brand-name-6"},{"id":7,"name":"Brand name 7","slug":"brand-name-7"},{"id":8,"name":"Brand name 8","slug":"brand-name-8"},{"id":9,"name":"Brand name 9","slug":"brand-name-9"},{"id":10,"name":"Brand name 10","slug":"brand // Output truncated...`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' 'http://web/brands/search?q='</failure>
+    </testcase>
+    <testcase name="GET /categories" time="0.074533" />
+    <testcase name="GET /categories/search" time="0.651015">
+      <failure type="failure" message="ST201">1. Test Case ID: 6vBWbS
+
+- ST201 Schema-violating request accepted
+
+    Invalid data should have been rejected
+    Expected: 400, 401, 403, 404, 405, 406, 409, 415, 422, 428, 429, 5xx
+    Invalid component: Missing `q` at query
+
+[200] OK:
+
+    `[{"id":1,"parent_id":null,"name":"Hand Tools","slug":"hand-tools","sub_categories":[{"id":3,"parent_id":1,"name":"Hammer","slug":"hammer","sub_categories":[]},{"id":4,"parent_id":1,"name":"Hand Saw","slug":"hand-saw","sub_categories":[]},{"id":5,"parent_id":1,"name":"Wrench","slug":"wrench","sub_categories":[]},{"id":6,"parent_id":1,"name":"Screwdriver","slug":"screwdriver","sub_categories":[]},{"id":7,"parent_id":1,"name":"Pliers","slug":"pliers","sub_categories":[]}]},{"id":2,"parent_id":null,"name":"Powe // Output truncated...`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' http://web/categories/search</failure>
+      <failure type="failure" message="ST101, ST103">1. Test Case ID: UnV2Xw
+
+- ST101 Server error
+
+- ST103 Undocumented status code
+
+    Received: 500
+    Documented: 200, 404, 405
+
+[500] Internal Server Error:
+
+    `{"message":"Something went wrong"}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' 'http://web/categories/search?q=000%28'</failure>
+    </testcase>
+    <testcase name="GET /categories/tree" time="0.535097">
+      <failure type="failure" message="ST204">1. Test Case ID: I3XVa0
+
+- ST204 Wrong response to undeclared method
+
+    TRACE returned 405 without required `Allow` header
+
+    Add `Allow` header listing supported methods (required by RFC 9110)
+
+[405] Method Not Allowed:
+
+    `&lt;html&gt;
+    &lt;head&gt;&lt;title&gt;405 Not Allowed&lt;/title&gt;&lt;/head&gt;
+    &lt;body&gt;
+    &lt;center&gt;&lt;h1&gt;405 Not Allowed&lt;/h1&gt;&lt;/center&gt;
+    &lt;hr&gt;&lt;center&gt;nginx&lt;/center&gt;
+    &lt;/body&gt;
+    &lt;/html&gt;`
+
+Reproduce with:
+
+    curl -X TRACE -H 'Authorization: [Filtered]' 'http://web/categories/tree?by_category_slug='</failure>
+    </testcase>
+    <testcase name="GET /products" time="1.460621">
+      <failure type="failure" message="ST108, ST201">1. Test Case ID: KBHfcD
+
+- ST108 Response violates schema
+
+    null is not of type "integer"
+
+    Validated against the response schema for status code 200.
+
+    Schema at /properties/to:
+
+        {
+            "type": "integer",
+            "example": 1
+        }
+
+    Value:
+
+        null
+
+- ST201 Schema-violating request accepted
+
+    Invalid data should have been rejected
+    Expected: 400, 401, 403, 404, 405, 406, 409, 415, 422, 428, 429, 5xx
+    Invalid component: parameter `by_category` in query - by_category: Incorrect type
+
+[200] OK:
+
+    `{"current_page":1,"data":[],"from":null,"last_page":1,"per_page":9,"to":null,"total":0}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' 'http://web/products?by_category=null&amp;by_category=null'</failure>
+      <failure type="failure" message="ST101, ST103">1. Test Case ID: EsoEEj
+
+- ST101 Server error
+
+- ST103 Undocumented status code
+
+    Received: 500
+    Documented: 200, 404, 405
+
+[500] Internal Server Error:
+
+    `{"message":"Something went wrong"}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' 'http://web/products?between=&amp;sort=0'</failure>
+    </testcase>
+    <testcase name="GET /products/search" time="0.844596">
+      <failure type="failure" message="ST201">1. Test Case ID: UL8dDM
+
+- ST201 Schema-violating request accepted
+
+    Invalid data should have been rejected
+    Expected: 400, 401, 403, 404, 405, 406, 409, 415, 422, 428, 429, 5xx
+    Invalid component: Missing `q` at query
+
+[200] OK:
+
+    `{"current_page":1,"data":[{"id":1,"name":"Combination Pliers","description":"Versatile combination pliers designed for gripping, bending, and cutting wire with ease. Featuring chrome vanadium steel construction with induction-hardened cutting edges, these pliers deliver excellent grip and leverage for a wide range of tasks. The precision-machined jaws combine flat gripping surfaces with a pipe-grip section and integrated wire cutter for true multi-purpose functionality. Ergonomic bi-component handles reduce // Output truncated...`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' http://web/products/search</failure>
+      <failure type="failure" message="ST108">1. Test Case ID: Q4r4u8
+
+- ST108 Response violates schema
+
+    null is not of type "integer"
+
+    Validated against the response schema for status code 200.
+
+    Schema at /properties/to:
+
+        {
+            "type": "integer",
+            "example": 1
+        }
+
+    Value:
+
+        null
+
+[200] OK:
+
+    `{"current_page":1,"data":[],"from":null,"last_page":1,"per_page":9,"to":null,"total":0}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' 'http://web/products/search?q=00'</failure>
+    </testcase>
+    <testcase name="DELETE /brands/{brandId}" time="1.174871">
+      <failure type="failure" message="ST203">1. Test Case ID: AmIwLm
+
+- ST203 Missing required header accepted
+
+    Got 409 when missing required 'Authorization' header, expected 401
+
+[409] Conflict:
+
+    `{"success":false,"message":"Seems like this brand is used elsewhere."}`
+
+Reproduce with:
+
+    curl -X DELETE http://web/brands/1</failure>
+      <failure type="failure" message="ST202, ST401">1. Test Case ID: 5oBOxc
+
+- ST401 Unexpected response to a request without authentication
+
+    Expected 401 or 403, got `422 Unprocessable Content` for `DELETE /brands/{brandId}`
+
+[204] No Content:
+
+    &lt;EMPTY&gt;
+
+[422] Unprocessable Content (without credentials):
+
+    `{"id":["The selected id is invalid."]}`
+
+Reproduce with:
+
+    curl -X DELETE -H 'Authorization: [Filtered]' http://web/brands/3
+    # without credentials
+    curl -X DELETE http://web/brands/3
+
+2. Test Case ID: z9vb3I
+
+- ST202 Schema-valid request rejected
+
+    Valid data should have been accepted
+    Expected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx
+
+[422] Unprocessable Content:
+
+    `{"id":["The selected id is invalid."]}`
+
+Reproduce with:
+
+    curl -X DELETE -H 'Authorization: [Filtered]' http://web/brands/3</failure>
+    </testcase>
+    <testcase name="POST /products" time="2.198241">
+      <failure type="failure" message="ST202">1. Test Case ID: cak8BW
+
+- ST202 Schema-valid request rejected
+
+    Valid data should have been accepted
+    Expected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx
+
+[422] Unprocessable Content:
+
+    `{"name":["The name field is required."],"description":["The description field must be a string."]}`
+
+Reproduce with:
+
+    curl -X POST -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"price": 1.99, "category_id": 1, "brand_id": 1, "product_image_id": 1, "is_location_offer": 1, "is_rental": 0, "co2_rating": "B", "name": "", "description": ""}' http://web/products</failure>
+    </testcase>
+    <testcase name="PUT /categories/{categoryId}" time="0.808803">
+      <failure type="failure" message="ST201">1. Test Case ID: nHdRg4
+
+- ST201 Schema-violating request accepted
+
+    Invalid data should have been rejected
+    Expected: 400, 401, 403, 404, 405, 406, 409, 415, 422, 428, 429, 5xx
+    Invalid component: Missing request body
+
+[200] OK:
+
+    `{"success":true}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Authorization: [Filtered]' http://web/categories/1</failure>
+      <failure type="failure" message="ST101, ST103">1. Test Case ID: vsKOa8
+
+- ST101 Server error
+
+- ST103 Undocumented status code
+
+    Received: 500
+    Documented: 200, 404, 405, 409, 422
+
+[500] Internal Server Error:
+
+    `{"message":"Something went wrong"}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"": null}' http://web/categories/1</failure>
+    </testcase>
+    <testcase name="PUT /products/{productId}" time="1.249009">
+      <failure type="failure" message="ST202">1. Test Case ID: qDr7zp
+
+- ST202 Schema-valid request rejected
+
+    Valid data should have been accepted
+    Expected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx
+
+[422] Unprocessable Content:
+
+    `{"name":["The name field must be a string."],"description":["The description field must be a string."]}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"price": 1.99, "category_id": 1, "brand_id": 1, "product_image_id": 1, "is_location_offer": 1, "is_rental": 0, "co2_rating": "B", "name": "", "description": ""}' http://web/products/1</failure>
+      <failure type="failure" message="ST101, ST103, ST201">1. Test Case ID: TezzMS
+
+- ST201 Schema-violating request accepted
+
+    Invalid data should have been rejected
+    Expected: 400, 401, 403, 404, 405, 406, 409, 415, 422, 428, 429, 5xx
+    Invalid component: in body - invalid syntax: random bytes
+
+[200] OK:
+
+    `{"success":true}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d $'\x00' http://web/products/1
+
+    ⚠️  Request body contains non-printable characters. Actual value: b'\x00'
+
+2. Test Case ID: HSlq2n
+
+- ST101 Server error
+
+- ST103 Undocumented status code
+
+    Received: 500
+    Documented: 200, 404, 405, 422
+
+[500] Internal Server Error:
+
+    `{"message":"Something went wrong"}`
+
+Reproduce with:
+
+    curl -X PUT -H 'Authorization: [Filtered]' -H 'Content-Type: application/json' -d '{"n\ud831\udf57": {"\u00ff\u00b2\u008ba\u00d3Yb": null, "M\u00e5;\u0095\u00ff": 247427011474, "\u00aaM\u00eb\u00e7\u0083": ""}, "false": ["\u00cdJ\udaf4\udef0\u00c2\ud9d2\ude84", ""], "\u0287\u01dd\u026f\u0250 \u0287\u1d09s \u0279olop \u026fnsd\u1d09 \u026f\u01dd\u0279o\u02e5": {"\u008e\u001c\u3a70y\u00e9\b\u00e0\ud95b\ude137": [], "\u0018": {}, "": {"\ud819\udc45\ud97a\udcea\ud88a\udf55\ud855\udf37\u009b~\u0099\udbbd\udf44\u00ba": {}, "\u00e7\ud80e\udde6\u0082\u009d\ud87a\udc821\ud8e1\udc76\u0080\u00d74": [], "\u00ae": null}}, "\u00b8\u0092\u00a9\u0091\u0080J\u00d0h\u001b\u00e7\u00ce\u00c4t1\u00a6": [{"\u00aa": "-\u00e6", "NaN": true, "\u9833": "\u35b0\u001f\u007f\u0085\ud973\udd31\u00c5"}, {"Ur\udacb\udf426": "\ud852\uddf9\ud9b4\udc89\u00b3\u0016\u00f5\u00fc\u007f", "": -5421}], "\u00f8\u00c4\\,\uda93\udca8": {}, "product_image_id": 1}' http://web/products/1</failure>
+    </testcase>
+    <testcase name="GET /brands/{brandId}" time="0.390139">
+      <failure type="failure" message="ST108">1. Test Case ID: h5ksJn
+
+- ST108 Response violates schema
+
+    0 is not of type "string"
+
+    Validated against the response schema for status code 200.
+
+    Schema at /properties/name:
+
+        {
+            "type": "string",
+            "example": "new brand"
+        }
+
+    Value:
+
+        0
+
+[200] OK:
+
+    `{"id":15,"name":0,"slug":"𝕋𝕙𝕖 𝕢𝕦𝕚𝕔𝕜 𝕓𝕣𝕠𝕨𝕟 𝕗𝕠𝕩 𝕛𝕦𝕞𝕡𝕤 𝕠𝕧𝕖𝕣 𝕥𝕙𝕖 𝕝𝕒𝕫𝕪 000"}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' http://web/brands/15</failure>
+    </testcase>
+    <testcase name="GET /categories/{categoryId}" time="0.898810" />
+    <testcase name="GET /products/{productId}" time="0.641542" />
+    <testcase name="GET /products/{productId}/related" time="0.861244">
+      <failure type="failure" message="ST204">1. Test Case ID: IiAAk1
+
+- ST204 Wrong response to undeclared method
+
+    TRACE returned 405 without required `Allow` header
+
+    Add `Allow` header listing supported methods (required by RFC 9110)
+
+[405] Method Not Allowed:
+
+    `&lt;html&gt;
+    &lt;head&gt;&lt;title&gt;405 Not Allowed&lt;/title&gt;&lt;/head&gt;
+    &lt;body&gt;
+    &lt;center&gt;&lt;h1&gt;405 Not Allowed&lt;/h1&gt;&lt;/center&gt;
+    &lt;hr&gt;&lt;center&gt;nginx&lt;/center&gt;
+    &lt;/body&gt;
+    &lt;/html&gt;`
+
+Reproduce with:
+
+    curl -X TRACE -H 'Authorization: [Filtered]' http://web/products/1/related</failure>
+      <failure type="failure" message="ST101, ST103">1. Test Case ID: zsUuZi
+
+- ST101 Server error
+
+- ST103 Undocumented status code
+
+    Received: 500
+    Documented: 200, 404, 405
+
+[500] Internal Server Error:
+
+    `&lt;!DOCTYPE html&gt;
+    &lt;html lang="en"&gt;
+    &lt;head&gt;
+        &lt;meta charset="utf-8" /&gt;
+        &lt;meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"&gt;
+
+        &lt;title&gt;Toolshop&lt;/title&gt;
+
+        &lt;link
+            rel="icon" type="image/svg+xml"
+            href="data:image/svg+xml,%3Csvg viewBox='0 -.11376601 49.74245785 51.31690859' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='m49.626 11.564a.809.809 0 0 1 .028.209v10.972a.8.8 0 0 1 -.402.694l-9.209 5.302v10.509c0 .286-.152.5 // Output truncated...`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' http://web/products/2537205948779683905536/related</failure>
+    </testcase>
+    <testcase name="DELETE /categories/{categoryId}" time="1.184516">
+      <failure type="failure" message="ST202">1. Test Case ID: Ai0FTh
+
+- ST202 Schema-valid request rejected
+
+    Valid data should have been accepted
+    Expected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx
+
+[422] Unprocessable Content:
+
+    `{"id":["The selected id is invalid."]}`
+
+Reproduce with:
+
+    curl -X DELETE -H 'Authorization: [Filtered]' http://web/categories/9223372036854775808</failure>
+    </testcase>
+    <testcase name="DELETE /products/{productId}" time="1.194722">
+      <failure type="failure" message="ST203">1. Test Case ID: kujUtk
+
+- ST203 Missing required header accepted
+
+    Got 409 when missing required 'Authorization' header, expected 401
+
+[409] Conflict:
+
+    `{"success":false,"message":"Seems like this product is used elsewhere."}`
+
+Reproduce with:
+
+    curl -X DELETE http://web/products/1</failure>
+      <failure type="failure" message="ST202, ST401">1. Test Case ID: a4JXAz
+
+- ST401 Unexpected response to a request without authentication
+
+    Expected 401 or 403, got `422 Unprocessable Content` for `DELETE /products/{productId}`
+
+[204] No Content:
+
+    &lt;EMPTY&gt;
+
+[422] Unprocessable Content (without credentials):
+
+    `{"id":["The selected id is invalid."]}`
+
+Reproduce with:
+
+    curl -X DELETE -H 'Authorization: [Filtered]' http://web/products/26
+    # without credentials
+    curl -X DELETE http://web/products/26
+
+2. Test Case ID: jDd3f3
+
+- ST202 Schema-valid request rejected
+
+    Valid data should have been accepted
+    Expected: 2xx, 3xx, 401, 403, 404, 409, 429, 5xx
+
+[422] Unprocessable Content:
+
+    `{"id":["The selected id is invalid."]}`
+
+Reproduce with:
+
+    curl -X DELETE -H 'Authorization: [Filtered]' http://web/products/26</failure>
+    </testcase>
+    <testcase name="Stateful tests" time="9.698371">
+      <failure type="failure" message="ST101, ST103">1. Test Case ID: lvwqop
+
+- ST101 Server error
+
+- ST103 Undocumented status code
+
+    Received: 500
+    Documented: 200, 404, 405
+
+[500] Internal Server Error:
+
+    `{"message":"Something went wrong"}`
+
+Reproduce with:
+
+    curl -X GET -H 'Authorization: [Filtered]' 'http://web/brands/search?q=%C3%84%C3%B0%F1%B9%BA%9A%C3%8Dp%C3%93%C2%BE%C3%B7P%40'</failure>
+    </testcase>
+  </testsuite>
+</testsuites>

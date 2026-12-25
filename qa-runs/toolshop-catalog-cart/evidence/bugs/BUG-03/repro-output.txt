@@ -1,0 +1,5 @@
+# BUG-03: ca zsUuZi (with-bugs), GET → HTTP 500 lúc ghi
+curl -sS -X GET -H 'Accept: */*' -H "Authorization: Bearer $TS_TOKEN" http://127.0.0.1:8091/products/2537205948779683905536/related
+lần 1/2: HTTP 500 (giống lúc ghi), 868259 byte: '<!DOCTYPE html>\n<html lang="en">\n<head>\n    <meta charset="utf-8" />\n    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">\n\n    <title>Toolshop</title>\n\n    <link\n        rel="icon" type="image/svg+xml"\n        href="data:imag'
+lần 2/2: HTTP 500 (giống lúc ghi), 868257 byte: '<!DOCTYPE html>\n<html lang="en">\n<head>\n    <meta charset="utf-8" />\n    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">\n\n    <title>Toolshop</title>\n\n    <link\n        rel="icon" type="image/svg+xml"\n        href="data:imag'
+tái hiện 2/2

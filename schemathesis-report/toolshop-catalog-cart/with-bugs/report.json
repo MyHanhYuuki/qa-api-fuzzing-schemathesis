@@ -1,0 +1,538 @@
+{
+  "schemathesis_version": "4.36.5",
+  "command": "st run /work/sut/downloads/specs/with-bugs.json --url http://web --seed 42 -n 50 --workers 1 --checks all --phases examples,coverage,fuzzing,stateful --include-path-regex ^/(products|brands|categories) --report json,junit,vcr,ndjson --report-dir /work/test-results/fuzz-official/toolshop-catalog-cart/run-20261225T043259Z/with-bugs/st --no-color",
+  "seed": 42,
+  "started_at": "2026-12-25T04:33:18.836147+00:00",
+  "running_time": 27.538983500999166,
+  "stop_reason": "completed",
+  "complete": true,
+  "exit_code": 1,
+  "operations": {
+    "total": 57,
+    "selected": 20,
+    "tested": 20,
+    "errored": 0,
+    "skipped": 0,
+    "skip_reasons": []
+  },
+  "phases": {
+    "examples": {
+      "status": "failure",
+      "skip_reason": null
+    },
+    "coverage": {
+      "status": "failure",
+      "skip_reason": null
+    },
+    "fuzzing": {
+      "status": "failure",
+      "skip_reason": null
+    },
+    "stateful": {
+      "status": "failure",
+      "skip_reason": null
+    }
+  },
+  "test_cases": {
+    "generated": 1241,
+    "with_failures": 35,
+    "unique_failures": 46,
+    "without_checks": 0,
+    "errored": 0
+  },
+  "failures": [
+    {
+      "type": "ServerError",
+      "code": "ST101",
+      "title": "Server error",
+      "severity": "critical",
+      "count": 7,
+      "operations": [
+        "GET /categories/search",
+        "GET /products",
+        "GET /products/{productId}/related",
+        "PUT /brands/{brandId}",
+        "PUT /categories/{categoryId}",
+        "PUT /products/{productId}",
+        "Stateful tests"
+      ]
+    },
+    {
+      "type": "IgnoredAuth",
+      "code": "ST401",
+      "title": "Unexpected response to a request without authentication",
+      "severity": "critical",
+      "count": 2,
+      "operations": [
+        "DELETE /brands/{brandId}",
+        "DELETE /products/{productId}"
+      ]
+    },
+    {
+      "type": "JsonSchemaError",
+      "code": "ST108",
+      "title": "Response violates schema",
+      "severity": "high",
+      "count": 11,
+      "operations": [
+        "GET /brands",
+        "GET /brands/search",
+        "GET /brands/{brandId}",
+        "GET /products",
+        "GET /products/search",
+        "POST /brands",
+        "POST /categories"
+      ]
+    },
+    {
+      "type": "MissingHeaderNotRejected",
+      "code": "ST203",
+      "title": "Missing required header accepted",
+      "severity": "medium",
+      "count": 2,
+      "operations": [
+        "DELETE /brands/{brandId}",
+        "DELETE /products/{productId}"
+      ]
+    },
+    {
+      "type": "RejectedPositiveData",
+      "code": "ST202",
+      "title": "Schema-valid request rejected",
+      "severity": "medium",
+      "count": 8,
+      "operations": [
+        "DELETE /brands/{brandId}",
+        "DELETE /categories/{categoryId}",
+        "DELETE /products/{productId}",
+        "POST /brands",
+        "POST /categories",
+        "POST /products",
+        "PUT /brands/{brandId}",
+        "PUT /products/{productId}"
+      ]
+    },
+    {
+      "type": "AcceptedNegativeData",
+      "code": "ST201",
+      "title": "Schema-violating request accepted",
+      "severity": "medium",
+      "count": 7,
+      "operations": [
+        "GET /brands/search",
+        "GET /categories/search",
+        "GET /products",
+        "GET /products/search",
+        "PUT /brands/{brandId}",
+        "PUT /categories/{categoryId}",
+        "PUT /products/{productId}"
+      ]
+    },
+    {
+      "type": "UndefinedStatusCode",
+      "code": "ST103",
+      "title": "Undocumented status code",
+      "severity": "medium",
+      "count": 7,
+      "operations": [
+        "GET /categories/search",
+        "GET /products",
+        "GET /products/{productId}/related",
+        "PUT /brands/{brandId}",
+        "PUT /categories/{categoryId}",
+        "PUT /products/{productId}",
+        "Stateful tests"
+      ]
+    },
+    {
+      "type": "UnsupportedMethodResponse",
+      "code": "ST204",
+      "title": "Wrong response to undeclared method",
+      "severity": "medium",
+      "count": 2,
+      "operations": [
+        "TRACE /categories/tree",
+        "TRACE /products/{productId}/related"
+      ]
+    }
+  ],
+  "errors": [],
+  "baseline": null,
+  "filtered": 0,
+  "warnings": {
+    "missing_auth": [],
+    "base_url_mismatch": [],
+    "missing_test_data": [],
+    "validation_mismatch": [],
+    "missing_deserializer": [],
+    "unused_openapi_auth": [],
+    "unsupported_regex": [],
+    "method_not_allowed": [],
+    "constants_extraction": [],
+    "unmatched_filter": [],
+    "unresolvable_reference": [],
+    "unsupported_field": [],
+    "low_valid_rate": [],
+    "rate_limited": [],
+    "not_served": [],
+    "dictionary_mismatch": []
+  },
+  "valid_rates": {
+    "POST /brands": {
+      "examples": {
+        "accepted": 1,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      },
+      "coverage": {
+        "accepted": 0,
+        "unreachable": 0,
+        "conflicts": 1,
+        "rejected": 0
+      },
+      "fuzzing": {
+        "accepted": 11,
+        "unreachable": 0,
+        "conflicts": 3,
+        "rejected": 13
+      }
+    },
+    "POST /categories": {
+      "examples": {
+        "accepted": 1,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      },
+      "coverage": {
+        "accepted": 0,
+        "unreachable": 0,
+        "conflicts": 1,
+        "rejected": 0
+      },
+      "fuzzing": {
+        "accepted": 0,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 6
+      }
+    },
+    "PUT /brands/{brandId}": {
+      "examples": {
+        "accepted": 0,
+        "unreachable": 0,
+        "conflicts": 1,
+        "rejected": 0
+      },
+      "coverage": {
+        "accepted": 0,
+        "unreachable": 0,
+        "conflicts": 1,
+        "rejected": 0
+      },
+      "fuzzing": {
+        "accepted": 4,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 3
+      }
+    },
+    "DELETE /brands/{brandId}": {
+      "examples": {
+        "accepted": 0,
+        "unreachable": 0,
+        "conflicts": 1,
+        "rejected": 0
+      },
+      "coverage": {
+        "accepted": 0,
+        "unreachable": 0,
+        "conflicts": 1,
+        "rejected": 0
+      },
+      "fuzzing": {
+        "accepted": 5,
+        "unreachable": 0,
+        "conflicts": 2,
+        "rejected": 25
+      }
+    },
+    "POST /products": {
+      "examples": {
+        "accepted": 0,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 1
+      },
+      "coverage": {
+        "accepted": 0,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 1
+      },
+      "fuzzing": {
+        "accepted": 0,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 12
+      }
+    },
+    "PUT /categories/{categoryId}": {
+      "examples": {
+        "accepted": 0,
+        "unreachable": 0,
+        "conflicts": 1,
+        "rejected": 0
+      },
+      "coverage": {
+        "accepted": 0,
+        "unreachable": 0,
+        "conflicts": 1,
+        "rejected": 0
+      },
+      "fuzzing": {
+        "accepted": 8,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      }
+    },
+    "PUT /products/{productId}": {
+      "examples": {
+        "accepted": 0,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 1
+      },
+      "coverage": {
+        "accepted": 0,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 1
+      },
+      "fuzzing": {
+        "accepted": 9,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 8
+      }
+    },
+    "GET /brands/{brandId}": {
+      "examples": {
+        "accepted": 2,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      },
+      "coverage": {
+        "accepted": 2,
+        "unreachable": 1,
+        "conflicts": 0,
+        "rejected": 0
+      },
+      "fuzzing": {
+        "accepted": 9,
+        "unreachable": 2,
+        "conflicts": 0,
+        "rejected": 0
+      }
+    },
+    "GET /categories/{categoryId}": {
+      "examples": {
+        "accepted": 2,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      },
+      "coverage": {
+        "accepted": 2,
+        "unreachable": 1,
+        "conflicts": 0,
+        "rejected": 0
+      },
+      "fuzzing": {
+        "accepted": 16,
+        "unreachable": 10,
+        "conflicts": 0,
+        "rejected": 0
+      }
+    },
+    "GET /products/{productId}": {
+      "examples": {
+        "accepted": 1,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      },
+      "coverage": {
+        "accepted": 1,
+        "unreachable": 1,
+        "conflicts": 0,
+        "rejected": 0
+      },
+      "fuzzing": {
+        "accepted": 10,
+        "unreachable": 18,
+        "conflicts": 0,
+        "rejected": 0
+      }
+    },
+    "GET /products/{productId}/related": {
+      "examples": {
+        "accepted": 1,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      },
+      "coverage": {
+        "accepted": 1,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      },
+      "fuzzing": {
+        "accepted": 3,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      }
+    },
+    "DELETE /categories/{categoryId}": {
+      "examples": {
+        "accepted": 0,
+        "unreachable": 0,
+        "conflicts": 1,
+        "rejected": 0
+      },
+      "coverage": {
+        "accepted": 0,
+        "unreachable": 0,
+        "conflicts": 1,
+        "rejected": 1
+      },
+      "fuzzing": {
+        "accepted": 2,
+        "unreachable": 0,
+        "conflicts": 6,
+        "rejected": 23
+      }
+    },
+    "GET /brands": {
+      "coverage": {
+        "accepted": 1,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      },
+      "fuzzing": {
+        "accepted": 3,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      }
+    },
+    "GET /brands/search": {
+      "coverage": {
+        "accepted": 1,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      },
+      "fuzzing": {
+        "accepted": 12,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      }
+    },
+    "GET /categories": {
+      "coverage": {
+        "accepted": 1,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      },
+      "fuzzing": {
+        "accepted": 1,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      }
+    },
+    "GET /categories/search": {
+      "coverage": {
+        "accepted": 1,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      },
+      "fuzzing": {
+        "accepted": 14,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      }
+    },
+    "GET /categories/tree": {
+      "coverage": {
+        "accepted": 1,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      },
+      "fuzzing": {
+        "accepted": 17,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      }
+    },
+    "GET /products": {
+      "coverage": {
+        "accepted": 6,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      },
+      "fuzzing": {
+        "accepted": 41,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      }
+    },
+    "GET /products/search": {
+      "coverage": {
+        "accepted": 1,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      },
+      "fuzzing": {
+        "accepted": 22,
+        "unreachable": 0,
+        "conflicts": 0,
+        "rejected": 0
+      }
+    },
+    "DELETE /products/{productId}": {
+      "coverage": {
+        "accepted": 0,
+        "unreachable": 0,
+        "conflicts": 1,
+        "rejected": 0
+      },
+      "fuzzing": {
+        "accepted": 6,
+        "unreachable": 0,
+        "conflicts": 11,
+        "rejected": 29
+      }
+    }
+  },
+  "auth": {
+    "reauth_count": 0,
+    "reauth_broke": false
+  }
+}

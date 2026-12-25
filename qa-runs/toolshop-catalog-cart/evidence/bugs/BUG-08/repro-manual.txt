@@ -1,0 +1,24 @@
+# BUG-08: DELETE không token trên bản with-bugs (CSDL vừa seed trước mỗi lần; 2026-12-25)
+## lần 1/2 (sau seed)
+curl -sS -X DELETE http://127.0.0.1:8091/brands/3   (không header Authorization)
+HTTP 204
+curl -sS http://127.0.0.1:8091/brands/3
+{"message":"Requested item not found"}  HTTP 404
+curl -sS -X DELETE http://127.0.0.1:8091/products/26   (không header Authorization)
+HTTP 204
+curl -sS http://127.0.0.1:8091/products/26
+HTTP 404
+## lần 2/2 (sau seed)
+curl -sS -X DELETE http://127.0.0.1:8091/brands/3   (không header Authorization)
+HTTP 204
+curl -sS http://127.0.0.1:8091/brands/3
+{"message":"Requested item not found"}  HTTP 404
+curl -sS -X DELETE http://127.0.0.1:8091/products/26   (không header Authorization)
+HTTP 204
+curl -sS http://127.0.0.1:8091/products/26
+HTTP 404
+## đối chiếu
+with-bugs DELETE /categories/12 không token:
+HTTP 401
+sprint5 DELETE /brands/<id hãng đầu> không token:
+HTTP 401
