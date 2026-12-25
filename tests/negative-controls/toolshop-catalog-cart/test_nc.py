@@ -57,7 +57,9 @@ def child_pytest(test_file, case, version):
 
 def falsifying(output):
     """Shrunk example printed by Hypothesis ("Falsifying example: …" for @given, "Failing test case: <state machine>"
-    for a state machine), as the lines that follow the marker in the failure report of pytest."""
+    for a state machine), as the lines that follow the marker in the failure report of pytest. The "Explanation:" block
+    of Hypothesis that may follow is cut: it names the absolute path of the test file on the machine, which must not
+    reach the run record (privacy, published repository)."""
     lines = output.splitlines()
     for i, line in enumerate(lines):
         body = re.sub(r"^E\s{0,3}", "", line)
@@ -65,6 +67,8 @@ def falsifying(output):
             out = [body]
             for nxt in lines[i + 1:]:
                 if not nxt.startswith("E ") and not nxt.startswith("    "):
+                    break
+                if re.sub(r"^E\s{0,3}", "", nxt).startswith("Explanation:"):
                     break
                 out.append(re.sub(r"^E\s{0,3}", "", nxt))
             return "\n".join(out).strip()
