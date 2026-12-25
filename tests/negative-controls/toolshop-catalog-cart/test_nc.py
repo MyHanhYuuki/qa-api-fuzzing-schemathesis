@@ -1,4 +1,4 @@
-"""Negative controls of the example feature: each one runs a child process and passes only when it is red in the
+"""Negative controls of the feature toolshop-catalog-cart: each one runs a child process and passes only when it is red in the
 right place (FG-14).
 
   NC-1 (TC-006)  copy of the spec with a fake required field in GET /products/{productId}: the break adds exactly
@@ -112,7 +112,7 @@ def test_nc2_mutation_proxy(record_property):
 def test_nc3_reversed_sort_oracle(record_property):
     sut.seed("with-bugs")
     # Only the property itself: the data guard of the file (test_pr2_sorted_list_spans_pages) has no NC-3 hook.
-    pr2 = env.ROOT / "tests/properties/example/test_pr2_sort.py"
+    pr2 = env.ROOT / "tests/properties/toolshop-catalog-cart/test_pr2_sort.py"
     rec, output = child_pytest(f"{pr2}::test_pr2_price_ascending_across_pages", "NC-3", "with-bugs")
     failed = [t["nodeid"] for t in rec["tests"] if t["outcome"] == "failed"]
     shrunk = falsifying(output)
@@ -125,7 +125,7 @@ def test_nc3_reversed_sort_oracle(record_property):
 @pytest.mark.version("sprint5")
 def test_nc4_wrong_cart_model(record_property):
     sut.seed("sprint5")
-    rec, output = child_pytest(env.ROOT / "tests/properties/example/test_pr5_cart.py", "NC-4", "sprint5")
+    rec, output = child_pytest(env.ROOT / "tests/properties/toolshop-catalog-cart/test_pr5_cart.py", "NC-4", "sprint5")
     failed = [t["nodeid"] for t in rec["tests"] if t["outcome"] == "failed"]
     shrunk = falsifying(output)
     record_property("negative_control", {"case": "NC-4", "failed": failed, "shrunk": shrunk})

@@ -212,8 +212,8 @@ def test_property_guards_fail_on_empty_data():
     import pytest as _pytest
     empty = {"data": [], "total": 0, "last_page": 1}
     full = {"data": [{"price": "5.0"}, {"price": "9.5"}], "total": 30, "last_page": 3}
-    for rel, name in (("properties/example/test_pr1_price_range.py", "test_pr1_range_has_products"),
-                      ("properties/example/test_pr2_sort.py", "test_pr2_sorted_list_spans_pages")):
+    for rel, name in (("properties/toolshop-catalog-cart/test_pr1_price_range.py", "test_pr1_range_has_products"),
+                      ("properties/toolshop-catalog-cart/test_pr2_sort.py", "test_pr2_sorted_list_spans_pages")):
         guard = getattr(_load(rel), name)
         with _pytest.raises(AssertionError):
             guard(_Api(empty))

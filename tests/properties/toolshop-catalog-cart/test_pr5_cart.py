@@ -1,7 +1,7 @@
 """PR-5 (TC-003): the cart is a state machine; after every step the cart of the API equals a reference model.
 
 Runs on sprint5 only (sprint5-with-bugs has no /carts; fuzz/scope.json declares TC-003 for sprint5, so a skip on another
-version would make the run incomplete, never green: FG-13). Model (Q3, Q4 of the example feature): adding a product
+version would make the run incomplete, never green: FG-13). Model (Q3, Q4 of q-and-a.md): adding a product
 already in the cart ADDS the quantities, setting the quantity replaces it, removing deletes the line; the total is
 the sum of quantity × product.price of the answer and must equal the sum with the catalogue prices (the cart answer has
 no total field). Products are the first five of GET /products, chosen by index so a shrunk sequence holds no ULID.

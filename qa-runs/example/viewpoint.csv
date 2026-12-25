@@ -1,9 +1,0 @@
-viewpoint_id,axis,description,priority,linked_ac,scope,source,screen,version
-VP-01,property,"Sắp xếp theo giá tăng không giảm trong trang và qua trang",high,AC-2,in,requirement,,with-bugs
-VP-02,property,"Lọc theo khoảng giá chỉ trả giá trong khoảng",high,AC-3,in,Q2,,with-bugs
-VP-03,state-machine,"Giỏ hàng khớp mô hình sau mọi chuỗi thêm, gán, xoá",high,AC-4,in,Q3,,sprint5
-VP-04,operation,"Operation danh mục đúng đặc tả với dữ liệu sinh tự động",high,AC-1,in,requirement,,with-bugs
-VP-05,auth,"Operation quản trị không có token trả 401",high,AC-5,in,requirement,,with-bugs
-VP-06,version-diff,"Chữ ký chỉ có ở bản with-bugs trên operation chung",medium,AC-1,in,requirement,,both
-VP-07,negative-control,"Đối chứng âm đỏ đúng chữ ký hay đúng ví dụ thu nhỏ",medium,AC-1;AC-2;AC-4,in,requirement,,both
-VP-08,operation,"Hoá đơn, thanh toán, người dùng",low,,out,intake,,both

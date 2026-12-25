@@ -1,0 +1,14 @@
+viewpoint_id,axis,description,priority,linked_ac,scope,source,screen,version
+VP-01,property,"Sắp xếp theo giá tăng không giảm trong trang và qua trang",high,AC-2,in,requirement,,both
+VP-02,property,"Lọc theo khoảng giá chỉ trả giá trong đoạn, gồm hai đầu mút",high,AC-3,in,Q2,,both
+VP-03,property,"Các trang hợp lại đúng tổng, không trùng, với mọi tổ hợp lọc và sắp xếp",high,AC-6,in,Q13;Q14,,both
+VP-04,property,"Tìm kiếm chỉ trả tên khớp từ khoá và không bỏ sót tên khớp",high,AC-7,in,Q12;Q16,,both
+VP-05,property,"Lọc theo hãng, loại, thuê chỉ trả sản phẩm đúng thuộc tính; không lẫn sản phẩm cho thuê",high,AC-8,in,Q9;Q10;Q11,,both
+VP-06,state-machine,"Giỏ hàng khớp mô hình sau mọi chuỗi thêm, gán, xoá; tổng tiền khớp",high,AC-4,in,Q3;Q4,,sprint5
+VP-07,operation,"Operation danh mục đúng đặc tả với dữ liệu sinh tự động (5xx, mã trạng thái, schema, dữ liệu sai bị từ chối, dữ liệu đúng được nhận)",high,AC-1,in,requirement,,with-bugs
+VP-08,auth,"Operation quản trị không có token trả 401",high,AC-5,in,Q1,,with-bugs
+VP-09,version-diff,"Chữ ký của hai bản trên 19 operation chung (bằng chứng phụ)",medium,AC-1,in,intake,,both
+VP-10,operation,"Khảo sát 6 operation giỏ hàng bằng Schemathesis",low,AC-4,in,intake,,sprint5
+VP-11,negative-control,"Đối chứng âm đỏ đúng chữ ký hay đúng ví dụ thu nhỏ",medium,AC-1;AC-2;AC-4,in,requirement,,both
+VP-12,operation,"Lọc theo loại cha gồm sản phẩm của loại con",low,,out,Q11,,both
+VP-13,operation,"Người dùng, hoá đơn, thanh toán, route ngoài đặc tả",low,,out,intake,,both

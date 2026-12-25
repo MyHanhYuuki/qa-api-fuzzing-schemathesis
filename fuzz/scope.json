@@ -1,7 +1,7 @@
 {
-  "about": "Approved scope of every feature (HITL #0, #2) and the only source of the Schemathesis arguments; layout in scripts/lib/scope.py. Feature example: catalog operations triaged on sprint5-with-bugs; sprint5 runs the shared catalog operations as reference for diff_versions.py plus a survey of the cart operations (sprint5-with-bugs has no /carts).",
+  "about": "Approved scope of every feature (HITL #0, #2) and the only source of the Schemathesis arguments; layout in scripts/lib/scope.py. Feature toolshop-catalog-cart: 20 catalog operations triaged on sprint5-with-bugs (POST /products survey only: no accepted case); sprint5 runs the 19 shared catalog operations as reference for diff_versions.py plus a survey of the 6 cart operations (sprint5-with-bugs has no /carts).",
   "features": {
-    "example": {
+    "toolshop-catalog-cart": {
       "account": "admin",
       "runs": {
         "with-bugs": {
@@ -138,10 +138,20 @@
       "properties": {
         "with-bugs": [
           "TC-001",
-          "TC-002"
+          "TC-002",
+          "TC-010",
+          "TC-011",
+          "TC-012",
+          "TC-013"
         ],
         "sprint5": [
-          "TC-003"
+          "TC-001",
+          "TC-002",
+          "TC-003",
+          "TC-010",
+          "TC-011",
+          "TC-012",
+          "TC-013"
         ]
       },
       "negative": {
