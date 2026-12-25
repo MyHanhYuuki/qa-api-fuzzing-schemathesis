@@ -1,0 +1,21 @@
+# Project made from the kit starter (tooling-api-fuzzing-schemathesis.md section 6). Not committed: virtual environment,
+# caches, draft runs and raw reports (cassettes of 10+ MB that may hold tokens), the downloaded specs.
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.hypothesis/
+/test-results/
+
+# Downloaded by scripts/fetch_sources.py (pinned URL + SHA-256), never committed: Toolshop is all rights reserved.
+/sut/downloads/
+
+# Secrets only in environment variables or .env (C-39); .env.example holds variable names only
+.env
+.env.*
+!.env.example
+
+# Machine or session only
+.claude/settings.local.json
+CLAUDE.local.md
+qa-runs/**/.qa-state.json

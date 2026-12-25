@@ -1,0 +1,13 @@
+{
+  "about": "Pinned sources of the system under test. scripts/fetch_sources.py downloads each file into sut/downloads/<path> and checks its SHA-256 (never committed: Toolshop is all rights reserved, publicly viewable for reference only). One file per line: url and sha256 on the same line. images: digests of the two API versions (compose TS_API_IMAGE) and of the Schemathesis image of every fuzz run.",
+  "repo": { "name": "testsmith-io/practice-software-testing", "release": "2.5", "commit": "9e7736c3841ec2bbb9a6822c9e6602353b7b9a65", "license": "all rights reserved (GitHub: NOASSERTION)" },
+  "files": [
+    { "path": "specs/with-bugs.json", "version": "with-bugs", "kind": "spec", "url": "https://raw.githubusercontent.com/testsmith-io/practice-software-testing/9e7736c3841ec2bbb9a6822c9e6602353b7b9a65/sprint5-with-bugs/API/storage/api-docs/api-docs.json", "sha256": "4f3e8d5b1d78c1a5bba104c45964afea9e2a40af7f89daf5dd3e6f596dd3f603" },
+    { "path": "specs/sprint5.json", "version": "sprint5", "kind": "spec", "url": "https://raw.githubusercontent.com/testsmith-io/practice-software-testing/9e7736c3841ec2bbb9a6822c9e6602353b7b9a65/sprint5/API/storage/api-docs/api-docs.json", "sha256": "a1b79c7e0df4ee64f3ae0fbc76401c1e2071fc5fbaa00bb8b89d482df09e9580" }
+  ],
+  "images": {
+    "with-bugs": "testsmith/practice-software-testing-sprint5-with-bugs-api@sha256:20f0de5742ad0f27bf414058b040ee56d4c85016858fef01b53c2de88adf55dd",
+    "sprint5": "testsmith/practice-software-testing-sprint5-api@sha256:881cb7ecd76477994728648c0c16f6e9d2beed0f0217734843a32a7bb92553f0",
+    "schemathesis": "schemathesis/schemathesis@sha256:99257264f68626e01d55a07478fc8a58f4f6a4a09d1899c1ddc5a98fb3239ba4"
+  }
+}

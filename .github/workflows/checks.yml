@@ -1,0 +1,153 @@
+# Checks of a fuzz project (tooling-api-fuzzing-schemathesis.md section 4):
+#  - checks: packages with hashes, unit tests of the scripts, check_fuzz, check_docs (no system under test)
+#  - stack: both Toolshop versions on the runner (images by digest, ports on 127.0.0.1, generated database passwords),
+#    a draft run of every feature of qa-runs/ with the seed and -n of fuzz/scope.json (the same as the official run, so
+#    the draft is compared with the newest valid official run by compare_draft.py), and the RTM of every feature with
+#    official runs built again and compared with the committed rtm.md
+#  - secrets: Gitleaks (image pinned by digest) on the files of the commit: catches a token a cassette kept
+# Official runs need the human gates and a clean local tree: CI never makes one, so a CI run never enters the RTM.
+# The login of the auth hook comes from the repository secrets TS_EMAIL and TS_PASSWORD (demo account of Toolshop).
+name: checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Cài gói (có hash)
+        run: python -m pip install --require-hashes -r requirements.lock
+      - id: unit
+        name: Test đơn vị
+        run: python -m pytest
+      - id: fuzz
+        if: always() && steps.unit.conclusion != 'skipped'
+        name: check_fuzz
+        run: python scripts/check_fuzz.py
+      - id: docs
+        if: always() && steps.unit.conclusion != 'skipped'
+        name: check_docs
+        run: python scripts/check_docs.py
+      - name: Tóm tắt
+        if: always()
+        run: |
+          {
+            echo "| Kiểm | Kết quả |"
+            echo "|---|---|"
+            echo "| test đơn vị | ${{ steps.unit.outcome }} |"
+            echo "| check_fuzz | ${{ steps.fuzz.outcome }} |"
+            echo "| check_docs | ${{ steps.docs.outcome }} |"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  stack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      QA_DOCKER_CONTEXT: default
+      PYTHONDONTWRITEBYTECODE: "1"
+      TS_EMAIL: ${{ secrets.TS_EMAIL }}
+      TS_PASSWORD: ${{ secrets.TS_PASSWORD }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - id: features
+        name: Feature của qa-runs/
+        # No feature yet (qa-runs/ empty or missing, sample removed): the stack is not started and the job passes.
+        run: |
+          shopt -s nullglob
+          features=(qa-runs/*/)
+          echo "count=${#features[@]}" >> "$GITHUB_OUTPUT"
+          if [ ${#features[@]} -eq 0 ]; then echo "Chưa có feature ở qa-runs/: không dựng bộ, không có lần nháp"; fi
+      - if: steps.features.outputs.count != '0'
+        name: Tài khoản của hook xác thực
+        run: |
+          if [ -z "$TS_EMAIL" ] || [ -z "$TS_PASSWORD" ]; then
+            echo "::error::Thiếu secret TS_EMAIL / TS_PASSWORD của repo (tài khoản demo của Toolshop)"; exit 1
+          fi
+      - if: steps.features.outputs.count != '0'
+        name: Cài gói (có hash)
+        run: python -m pip install --require-hashes -r requirements.lock
+      - if: steps.features.outputs.count != '0'
+        name: Tải đặc tả ghim (URL theo commit, SHA-256)
+        run: python scripts/fetch_sources.py
+      - id: up
+        if: steps.features.outputs.count != '0'
+        name: Dựng hai bản Toolshop
+        run: python scripts/stack.py up
+      - id: draft
+        if: steps.up.conclusion == 'success'
+        name: Lần nháp của mọi feature, so với lần chính thức
+        # A feature with official runs: the draft must reproduce the newest valid official run signature by signature and
+        # test by test (compare_draft.py), so open bugs keep their findings without keeping CI red, while a new finding,
+        # a lost one, a negative control red elsewhere or an invalid draft fails. Without official runs the draft must
+        # pass. Exit 2 of run_tests.py (stopped before any work: checker, target, sources, credentials) always fails.
+        run: |
+          shopt -s nullglob
+          rc=0
+          for d in qa-runs/*/; do
+            f="$(basename "$d")"
+            code=0; python scripts/run_tests.py "$f" --draft || code=$?
+            if [ "$code" -eq 2 ]; then
+              rc=1
+            elif [ -d "$d/run-results" ]; then
+              python scripts/compare_draft.py "$f" || rc=1
+            elif [ "$code" -ne 0 ]; then
+              rc=1
+            fi
+          done
+          exit $rc
+      - id: rtm
+        if: always() && steps.features.outputs.count != '0'
+        name: RTM sinh lại bằng bản đã commit
+        run: |
+          shopt -s nullglob
+          for d in qa-runs/*/; do
+            if [ -d "$d/run-results" ]; then python scripts/build_rtm.py "$(basename "$d")"; fi
+          done
+          git status --porcelain -- qa-runs
+          test -z "$(git status --porcelain -- qa-runs)"
+      - name: Gỡ bộ
+        if: always() && steps.features.outputs.count != '0'
+        run: python scripts/stack.py down
+      - name: Tóm tắt
+        if: always()
+        run: |
+          {
+            echo "| Kiểm | Kết quả |"
+            echo "|---|---|"
+            echo "| feature | ${{ steps.features.outputs.count }} |"
+            echo "| dựng hai bản | ${{ steps.up.outcome }} |"
+            echo "| lần nháp mọi feature (so lần chính thức) | ${{ steps.draft.outcome }} |"
+            echo "| RTM khớp bản commit | ${{ steps.rtm.outcome }} |"
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: draft-run
+          # Only the run records (redacted): raw folders hold cassettes and logs of the debug error pages (FG-15).
+          path: test-results/fuzz-draft/*/run-*.json
+          if-no-files-found: ignore
+
+  secrets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Gitleaks (ảnh ghim digest, v8.30.1)
+        run: docker run --rm -v "$PWD:/repo:ro" ghcr.io/gitleaks/gitleaks@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f dir /repo --redact --no-banner --exit-code 1

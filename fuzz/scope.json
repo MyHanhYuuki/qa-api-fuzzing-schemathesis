@@ -1,0 +1,159 @@
+{
+  "about": "Approved scope of every feature (HITL #0, #2) and the only source of the Schemathesis arguments; layout in scripts/lib/scope.py. Feature example: catalog operations triaged on sprint5-with-bugs; sprint5 runs the shared catalog operations as reference for diff_versions.py plus a survey of the cart operations (sprint5-with-bugs has no /carts).",
+  "features": {
+    "example": {
+      "account": "admin",
+      "runs": {
+        "with-bugs": {
+          "role": "triage",
+          "spec": "with-bugs",
+          "filter": {
+            "include_path_regex": "^/(products|brands|categories)"
+          },
+          "operations": [
+            "GET /brands",
+            "POST /brands",
+            "GET /brands/{brandId}",
+            "PUT /brands/{brandId}",
+            "DELETE /brands/{brandId}",
+            "GET /brands/search",
+            "GET /categories/tree",
+            "GET /categories",
+            "POST /categories",
+            "GET /categories/{categoryId}",
+            "PUT /categories/{categoryId}",
+            "DELETE /categories/{categoryId}",
+            "GET /categories/search",
+            "GET /products",
+            "POST /products",
+            "GET /products/{productId}",
+            "PUT /products/{productId}",
+            "DELETE /products/{productId}",
+            "GET /products/{productId}/related",
+            "GET /products/search"
+          ],
+          "survey_operations": [
+            "POST /products"
+          ],
+          "seed": 42,
+          "max_examples": 50,
+          "phases": [
+            "examples",
+            "coverage",
+            "fuzzing",
+            "stateful"
+          ],
+          "checks": "all",
+          "exclude_checks": [],
+          "accepted_phase_skips": {},
+          "min_cases": 400,
+          "tc": [
+            "TC-004"
+          ]
+        },
+        "sprint5": {
+          "role": "reference",
+          "spec": "sprint5",
+          "filter": {
+            "include_name": [
+              "GET /brands",
+              "POST /brands",
+              "GET /brands/{brandId}",
+              "PUT /brands/{brandId}",
+              "DELETE /brands/{brandId}",
+              "GET /brands/search",
+              "GET /categories/tree",
+              "GET /categories",
+              "POST /categories",
+              "PUT /categories/{categoryId}",
+              "DELETE /categories/{categoryId}",
+              "GET /categories/search",
+              "GET /products",
+              "POST /products",
+              "GET /products/{productId}",
+              "PUT /products/{productId}",
+              "DELETE /products/{productId}",
+              "GET /products/{productId}/related",
+              "GET /products/search",
+              "POST /carts",
+              "POST /carts/{id}",
+              "GET /carts/{cartId}",
+              "DELETE /carts/{cartId}",
+              "PUT /carts/{cartId}/product/quantity",
+              "DELETE /carts/{cartId}/product/{productId}"
+            ]
+          },
+          "operations": [
+            "GET /brands",
+            "POST /brands",
+            "GET /brands/{brandId}",
+            "PUT /brands/{brandId}",
+            "DELETE /brands/{brandId}",
+            "GET /brands/search",
+            "GET /categories/tree",
+            "GET /categories",
+            "POST /categories",
+            "PUT /categories/{categoryId}",
+            "DELETE /categories/{categoryId}",
+            "GET /categories/search",
+            "GET /products",
+            "POST /products",
+            "GET /products/{productId}",
+            "PUT /products/{productId}",
+            "DELETE /products/{productId}",
+            "GET /products/{productId}/related",
+            "GET /products/search",
+            "POST /carts",
+            "POST /carts/{id}",
+            "GET /carts/{cartId}",
+            "DELETE /carts/{cartId}",
+            "PUT /carts/{cartId}/product/quantity",
+            "DELETE /carts/{cartId}/product/{productId}"
+          ],
+          "survey_operations": [
+            "POST /carts",
+            "POST /carts/{id}",
+            "GET /carts/{cartId}",
+            "DELETE /carts/{cartId}",
+            "PUT /carts/{cartId}/product/quantity",
+            "DELETE /carts/{cartId}/product/{productId}"
+          ],
+          "seed": 42,
+          "max_examples": 50,
+          "phases": [
+            "examples",
+            "coverage",
+            "fuzzing",
+            "stateful"
+          ],
+          "checks": "all",
+          "exclude_checks": [],
+          "accepted_phase_skips": {},
+          "min_cases": 500,
+          "tc": [
+            "TC-005"
+          ]
+        }
+      },
+      "properties": {
+        "with-bugs": [
+          "TC-001",
+          "TC-002"
+        ],
+        "sprint5": [
+          "TC-003"
+        ]
+      },
+      "negative": {
+        "with-bugs": [
+          "TC-006",
+          "TC-007",
+          "TC-008"
+        ],
+        "sprint5": [
+          "TC-009"
+        ]
+      }
+    }
+  }
+}

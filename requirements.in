@@ -1,0 +1,8 @@
+# Direct dependencies of the property tests and the scripts, pinned to the exact version. Schemathesis is listed with the
+# same version as the pinned Docker image so its Python API is at hand; the fuzz runs always use the image (scripts/lib/sut.py).
+# Lock after a change (tooling-api-fuzzing-schemathesis.md section 4):
+#   uv pip compile requirements.in --universal --generate-hashes --python-version 3.12 -o requirements.lock
+hypothesis==6.178.0
+pytest==9.2.0
+httpx==0.29.0
+schemathesis==4.36.5

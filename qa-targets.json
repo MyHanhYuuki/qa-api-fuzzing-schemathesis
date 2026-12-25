@@ -1,0 +1,7 @@
+{
+  "targets": [
+    { "origin": "http://127.0.0.1:8091", "role": "Toolshop sprint5-with-bugs (nginx of compose project fuzz-with-bugs)" },
+    { "origin": "http://127.0.0.1:8092", "role": "Toolshop sprint5 (nginx of compose project fuzz-sprint5)" }
+  ],
+  "loopbackAliases": true
+}
