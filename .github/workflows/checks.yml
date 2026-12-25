@@ -107,7 +107,7 @@ jobs:
           rc=0
           for d in qa-runs/*/; do
             f="$(basename "$d")"
-            code=0; sudo -E env "PATH=$PATH" python scripts/run_tests.py "$f" --draft || code=$?
+            code=0; sudo --preserve-env=TS_EMAIL,TS_PASSWORD,QA_DOCKER_CONTEXT,PYTHONDONTWRITEBYTECODE env "PATH=$PATH" "LD_LIBRARY_PATH=$LD_LIBRARY_PATH" python scripts/run_tests.py "$f" --draft || code=$?
             sudo chown -R "$(id -u):$(id -g)" test-results
             if [ "$code" -eq 2 ]; then
               rc=1
