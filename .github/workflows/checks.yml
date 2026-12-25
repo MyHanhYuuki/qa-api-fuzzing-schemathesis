@@ -99,14 +99,16 @@ jobs:
         # pass. Exit 2 of run_tests.py (stopped before any work: checker, target, sources, credentials) always fails.
         run: |
           shopt -s nullglob
-          # Schemathesis and the NC-2 proxy run as the image's own non-root user, not the runner's uid: the report
-          # folders that run_tests.py creates must be writable by any uid, or st exits 2 with no report.
+          # Schemathesis and the NC-2 proxy run as the image's own non-root user, not the runner's uid: their report
+          # folders must be writable by any uid (or st exits 2 with no report), and run_tests.py must be able to rewrite
+          # the files the container wrote (redaction), so the draft runs as root and ownership is handed back after.
           umask 0000
           mkdir -p test-results && chmod -R a+rwX test-results
           rc=0
           for d in qa-runs/*/; do
             f="$(basename "$d")"
-            code=0; python scripts/run_tests.py "$f" --draft || code=$?
+            code=0; sudo -E env "PATH=$PATH" python scripts/run_tests.py "$f" --draft || code=$?
+            sudo chown -R "$(id -u):$(id -g)" test-results
             if [ "$code" -eq 2 ]; then
               rc=1
             elif [ -d "$d/run-results" ]; then
